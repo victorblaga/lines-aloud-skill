@@ -125,8 +125,8 @@ the final recording once and adopt it:
 
 ```sh
 ffmpeg -f concat -safe 0 -i turns.txt -ar 24000 -ac 1 -c:a pcm_s16le recording.wav
-language-gym-lesson audio DIR --file recording.wav
-language-gym-lesson align DIR --aligner http://127.0.0.1:8091
+lines-aloud-lesson audio DIR --file recording.wav
+lines-aloud-lesson align DIR --aligner http://127.0.0.1:8091
 ```
 
 Check the joins and voice assignments. Align the assembled recording; Edge's

@@ -1,4 +1,4 @@
 interface:
-  display_name: "Generate Language Gym lesson"
+  display_name: "Generate Lines Aloud lesson"
   short_description: "Prepare and import an aligned lesson with your own tools"
-  default_prompt: "Use $generate-lesson to create a Language Gym lesson from my topic or source material."
+  default_prompt: "Use $generate-lesson to create a Lines Aloud lesson from my topic or source material."

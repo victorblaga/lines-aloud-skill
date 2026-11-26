@@ -1,24 +1,24 @@
 ---
 name: generate-lesson
-description: Create Language Gym lessons from an interview or source material using a local agent, local speech tools and aligned lesson ZIPs; optionally read learner context and import the finished private lesson into a connected app.
+description: Create Lines Aloud lessons from an interview or source material using a local agent, local speech tools and aligned lesson ZIPs; optionally read learner context and import the finished private lesson into a connected app.
 ---
 
-# Generate a Language Gym lesson
+# Generate a Lines Aloud lesson
 
 Use the agent's own language capability to interview, write and explain vocabulary.
-Use the Language Gym lesson CLI for deterministic validation, speech, acoustic
+Use the Lines Aloud lesson CLI for deterministic validation, speech, acoustic
 alignment, packaging and app access. Do not start another agent or model CLI to
 write the lesson unless the user specifically asks for that tool.
 
 ## Get ready
 
-Locate `language-gym-lesson`, or the downloaded `language-gym-lesson.mjs` and run
+Locate `lines-aloud-lesson`, or the downloaded `lines-aloud-lesson.mjs` and run
 it with Node 24+. If the CLI is not installed yet, follow the repository root's
 `AGENTS.md` (which downloads it from
-`https://languagegym.app/downloads/language-gym-lesson.zip`). Start with
+`https://linesaloud.com/downloads/lines-aloud-lesson.zip`). Start with
 `--help` and `doctor`; use the installed command's help for exact flags. This
 public skill repository supplies the reusable workflow and references while
-`language-gym-lesson` provides the standalone runtime.
+`lines-aloud-lesson` provides the standalone runtime.
 Use the CLI, selected lesson workspace, supplied source material and connected
 app context for authoring. Do not inspect an application checkout, old database,
 emulator state or backups for profile or vocabulary. Contextual vocabulary is
@@ -28,9 +28,9 @@ Start with `auth status` to discover the saved app and check the account, expiry
 and scopes without reading its token file. A single saved app is selected
 automatically. If several are saved, ask which app to use and pass `--app URL`;
 never guess a destination. An explicitly requested app always takes precedence.
-For an unconnected workflow run `auth login --app https://languagegym.app` (or a
+For an unconnected workflow run `auth login --app https://linesaloud.com` (or a
 user-supplied `--app URL`).
-The human signs into Language Gym in their browser, checks the account,
+The human signs into Lines Aloud in their browser, checks the account,
 permissions and matching connection code, and approves. Use `--no-browser` on
 remote/headless machines and present the printed link. `auth status --app URL`
 checks the connection; `auth logout --app URL` revokes it. `context:read` allows
@@ -218,7 +218,7 @@ and retain it when retrying the same ZIP. Group every new lesson in a relevant
 island by default; honor an explicit request to leave it unassigned by omitting
 both flags. Do not put a lesson in an unrelated island to satisfy grouping.
 Use the installed CLI's supported flags; if `--island-title` is missing, update
-the CLI from `https://languagegym.app/downloads/language-gym-lesson.zip` (or the
+the CLI from `https://linesaloud.com/downloads/lines-aloud-lesson.zip` (or the
 configured `--app` host) before importing into a new island.
 Uploading the finished private
 lesson is the default connected workflow; do not stop at handing over a ZIP or

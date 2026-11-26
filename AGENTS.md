@@ -1,11 +1,11 @@
-# Language Gym Skill Setup
+# Lines Aloud Skill Setup
 
-Follow these steps in order when asked to install the Language Gym skill, set up
-the `language-gym-lesson` CLI, or connect a user's Language Gym account. Live
-agent discovery entrypoints on Language Gym: `https://languagegym.app/llms.txt`
-and `https://languagegym.app/.well-known/agent-skills/index.json`.
+Follow these steps in order when asked to install the Lines Aloud skill, set up
+the `lines-aloud-lesson` CLI, or connect a user's Lines Aloud account. Live
+agent discovery entrypoints on Lines Aloud: `https://linesaloud.com/llms.txt`
+and `https://linesaloud.com/.well-known/agent-skills/index.json`.
 
-**Idempotency first:** Inspect existing skill symlinks, `language-gym-lesson` on
+**Idempotency first:** Inspect existing skill symlinks, `lines-aloud-lesson` on
 `PATH`, local aligner health, and `auth status` before overwriting anything. Skip
 steps that are already working unless the user asks to reinstall or update.
 
@@ -18,21 +18,21 @@ zero-dependency `git clone` and symlink steps below.
 **With `npx`:**
 
 ```sh
-npx skills add victorblaga/language-gym-skill@generate-lesson
+npx skills add victorblaga/lines-aloud-skill@generate-lesson
 ```
 
 **Without `npx` (or from an existing checkout):**
 
-Check whether the current directory is already a checkout of `language-gym-skill`
+Check whether the current directory is already a checkout of `lines-aloud-skill`
 (`skills/generate-lesson/SKILL.md` exists). Otherwise, clone into
-`~/.local/share/language-gym-skill` (or update an existing clone):
+`~/.local/share/lines-aloud-skill` (or update an existing clone):
 
 ```sh
-if [ -d "$HOME/.local/share/language-gym-skill/.git" ]; then
-  git -C "$HOME/.local/share/language-gym-skill" pull --ff-only
+if [ -d "$HOME/.local/share/lines-aloud-skill/.git" ]; then
+  git -C "$HOME/.local/share/lines-aloud-skill" pull --ff-only
 else
   mkdir -p "$HOME/.local/share"
-  git clone https://github.com/victorblaga/language-gym-skill.git "$HOME/.local/share/language-gym-skill"
+  git clone https://github.com/victorblaga/lines-aloud-skill.git "$HOME/.local/share/lines-aloud-skill"
 fi
 ```
 
@@ -52,33 +52,33 @@ machine, symlink into each present one so switching agents works seamlessly:
 Example:
 
 ```sh
-SKILL_SRC="$HOME/.local/share/language-gym-skill/skills/generate-lesson"
+SKILL_SRC="$HOME/.local/share/lines-aloud-skill/skills/generate-lesson"
 mkdir -p "$HOME/.claude/skills"
 ln -sfn "$SKILL_SRC" "$HOME/.claude/skills/generate-lesson"
 ```
 
-## 2. Install the standalone `language-gym-lesson` CLI
+## 2. Install the standalone `lines-aloud-lesson` CLI
 
 1. Verify Node **24 or newer** (`node -v`). If `node` is missing or older than
    v24, stop and give the user the exact Node 24+ install command for their OS.
-2. Check whether `language-gym-lesson help` already works on `PATH`. If missing
+2. Check whether `lines-aloud-lesson help` already works on `PATH`. If missing
    or updating, download and unpack the standalone CLI from
-   `https://languagegym.app/downloads/language-gym-lesson.zip` (or
-   `<APP_URL>/downloads/language-gym-lesson.zip` if the user specifies a custom
+   `https://linesaloud.com/downloads/lines-aloud-lesson.zip` (or
+   `<APP_URL>/downloads/lines-aloud-lesson.zip` if the user specifies a custom
    app URL):
 
 ```sh
-mkdir -p "$HOME/.local/share/language-gym-lesson" "$HOME/.local/bin"
-TMP_ZIP="$(mktemp "${TMPDIR:-/tmp}/language-gym-lesson.XXXXXX")"
-curl -fsSL https://languagegym.app/downloads/language-gym-lesson.zip -o "$TMP_ZIP"
-unzip -oq "$TMP_ZIP" -d "$HOME/.local/share/language-gym-lesson"
-chmod +x "$HOME/.local/share/language-gym-lesson/language-gym-lesson.mjs"
-ln -sfn "$HOME/.local/share/language-gym-lesson/language-gym-lesson.mjs" "$HOME/.local/bin/language-gym-lesson"
+mkdir -p "$HOME/.local/share/lines-aloud-lesson" "$HOME/.local/bin"
+TMP_ZIP="$(mktemp "${TMPDIR:-/tmp}/lines-aloud-lesson.XXXXXX")"
+curl -fsSL https://linesaloud.com/downloads/lines-aloud-lesson.zip -o "$TMP_ZIP"
+unzip -oq "$TMP_ZIP" -d "$HOME/.local/share/lines-aloud-lesson"
+chmod +x "$HOME/.local/share/lines-aloud-lesson/lines-aloud-lesson.mjs"
+ln -sfn "$HOME/.local/share/lines-aloud-lesson/lines-aloud-lesson.mjs" "$HOME/.local/bin/lines-aloud-lesson"
 rm -f "$TMP_ZIP"
 ```
 
-Verify with `language-gym-lesson help`. If `~/.local/bin` is not on `PATH`, run
-`"$HOME/.local/bin/language-gym-lesson"` for the remaining steps and tell the user
+Verify with `lines-aloud-lesson help`. If `~/.local/bin` is not on `PATH`, run
+`"$HOME/.local/bin/lines-aloud-lesson"` for the remaining steps and tell the user
 how to add `~/.local/bin` to their shell profile.
 
 ## 3. Verify local tools (`doctor`, `ffmpeg`, Docker, MMS-FA aligner)
@@ -86,7 +86,7 @@ how to add `~/.local/bin` to their shell profile.
 Run:
 
 ```sh
-language-gym-lesson doctor
+lines-aloud-lesson doctor
 ```
 
 - **`ffmpeg` and `ffprobe`:** If either reports `available: false`, stop or tell
@@ -96,39 +96,39 @@ language-gym-lesson doctor
   - If `localAligner.available` is `true` (`status: "ready"`), reuse it.
   - Otherwise, if Docker (`docker.composeAvailable` and `docker.daemonAvailable`)
     is ready, locate the `aligner/` directory beside the installed
-    `language-gym-lesson.mjs` binary and follow `aligner/README.md` to start the
+    `lines-aloud-lesson.mjs` binary and follow `aligner/README.md` to start the
     local loopback aligner:
 
     ```sh
-    CLI_BIN="$(command -v language-gym-lesson || printf '%s' "$HOME/.local/bin/language-gym-lesson")"
+    CLI_BIN="$(command -v lines-aloud-lesson || printf '%s' "$HOME/.local/bin/lines-aloud-lesson")"
     CLI_REAL="$(node -e 'console.log(require("fs").realpathSync(process.argv[1]))' "$CLI_BIN")"
     cd "$(dirname "$CLI_REAL")/aligner"
     docker compose up -d --build --wait --wait-timeout 1800
     ```
 
     Warn the user that the first build/startup downloads the ~1.26 GB Meta MMS-FA
-    model and may take several minutes, then re-run `language-gym-lesson doctor`
+    model and may take several minutes, then re-run `lines-aloud-lesson doctor`
     to confirm `localAligner.available: true` (`status: "ready"`).
   - If Docker is not installed or the daemon is not running yet, inform the user
     that Docker is required before aligning audio (not needed for account
     login) and continue to Step 4.
 
-## 4. Connect the user's Language Gym account
+## 4. Connect the user's Lines Aloud account
 
-Default app URL is `https://languagegym.app` unless the user specifies another
+Default app URL is `https://linesaloud.com` unless the user specifies another
 `--app URL`.
 
 1. Check existing credentials first:
 
    ```sh
-   language-gym-lesson auth status --app https://languagegym.app
+   lines-aloud-lesson auth status --app https://linesaloud.com
    ```
 
    - If `connected: true` and both `context:read` and `lessons:import` scopes
      are present, keep the active connection and report it.
    - If a stale, `expired-or-revoked`, or partial-scope connection is stored,
-     clear it first (`language-gym-lesson auth logout --app https://languagegym.app`,
-     or `auth clear --app https://languagegym.app` if already revoked on the
+     clear it first (`lines-aloud-lesson auth logout --app https://linesaloud.com`,
+     or `auth clear --app https://linesaloud.com` if already revoked on the
      server) because `auth login` refuses to overwrite an existing saved entry.
 2. Otherwise run `auth login` **in the background** — do not wait synchronously
    for it to exit first, because `auth login` keeps an in-memory PKCE
@@ -140,8 +140,8 @@ Default app URL is `https://languagegym.app` unless the user specifies another
      a temporary log (`--no-browser` on remote, container, or headless hosts):
 
      ```sh
-     LOGIN_LOG="$(mktemp "${TMPDIR:-/tmp}/lg-login.XXXXXX")"
-     language-gym-lesson auth login --app https://languagegym.app >"$LOGIN_LOG" 2>&1 &
+     LOGIN_LOG="$(mktemp "${TMPDIR:-/tmp}/la-login.XXXXXX")"
+     lines-aloud-lesson auth login --app https://linesaloud.com >"$LOGIN_LOG" 2>&1 &
      LOGIN_PID=$!
      ```
 
@@ -153,7 +153,7 @@ Default app URL is `https://languagegym.app` unless the user specifies another
 3. Verify the saved connection:
 
    ```sh
-   language-gym-lesson auth status --app https://languagegym.app
+   lines-aloud-lesson auth status --app https://linesaloud.com
    ```
 
 ## 5. Hand off to lesson authoring
@@ -161,5 +161,5 @@ Default app URL is `https://languagegym.app` unless the user specifies another
 Once installed and connected, follow
 [`skills/generate-lesson/SKILL.md`](skills/generate-lesson/SKILL.md) to
 interview the learner or adapt source material, generate vocabulary/audio, align
-timing, pack the lesson ZIP, and import it privately into Language Gym. Never
+timing, pack the lesson ZIP, and import it privately into Lines Aloud. Never
 store API keys or connection tokens inside lesson workspaces or shell arguments.

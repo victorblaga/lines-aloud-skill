@@ -1,12 +1,12 @@
-# Language Gym generation skill
+# Lines Aloud generation skill
 
 Create language lessons with your own local agent and import complete private
-lessons into Language Gym. This repository contains the reusable skill using
+lessons into Lines Aloud. This repository contains the reusable skill using
 the open `SKILL.md` format for Claude Code, Codex, Cursor, Antigravity, and
 other compatible agents with shell access.
 
 The agent interviews you or adapts source material and writes the lesson and
-contextual vocabulary. The standalone Language Gym CLI handles speech,
+contextual vocabulary. The standalone Lines Aloud CLI handles speech,
 alignment, validation, ZIP packaging, and optional app access. Text uses your
 agent's own model access; speech uses your local credentials or an existing
 recording. The hosted app does not pay for generation.
@@ -17,18 +17,18 @@ Paste this prompt into Claude Code, Codex, Cursor, Antigravity, or any
 shell-capable coding agent:
 
 ```text
-Read https://github.com/victorblaga/language-gym-skill and follow AGENTS.md to install the Language Gym skill and CLI, then connect my https://languagegym.app account.
+Read https://github.com/victorblaga/lines-aloud-skill and follow AGENTS.md to install the Lines Aloud skill and CLI, then connect my https://linesaloud.com account.
 ```
 
 The agent follows [AGENTS.md](AGENTS.md) to install the skill, download the
-standalone CLI from `https://languagegym.app`, verify `ffmpeg`/Docker via
+standalone CLI from `https://linesaloud.com`, verify `ffmpeg`/Docker via
 `doctor`, and open a browser approval link so you can connect in one click.
 
 Or install the skill directly with `npx` (then follow [AGENTS.md](AGENTS.md)
 Steps 2–4 for the CLI and optional account connection):
 
 ```sh
-npx skills add victorblaga/language-gym-skill@generate-lesson
+npx skills add victorblaga/lines-aloud-skill@generate-lesson
 ```
 
 ## Manual install
@@ -47,15 +47,15 @@ including references:
 For example, install without replacing an existing skill:
 
 ```sh
-git clone https://github.com/victorblaga/language-gym-skill.git ~/.local/share/language-gym-skill
+git clone https://github.com/victorblaga/lines-aloud-skill.git ~/.local/share/lines-aloud-skill
 mkdir -p ~/.agents/skills
-ln -sfn "$HOME/.local/share/language-gym-skill/skills/generate-lesson" ~/.agents/skills/generate-lesson
+ln -sfn "$HOME/.local/share/lines-aloud-skill/skills/generate-lesson" ~/.agents/skills/generate-lesson
 ```
 
 Optional `agents/openai.yaml` supplies Codex UI metadata; the workflow has no
 Codex-only runtime. Live discovery entrypoints:
-`https://languagegym.app/llms.txt` and
-`https://languagegym.app/.well-known/agent-skills/index.json`.
+`https://linesaloud.com/llms.txt` and
+`https://linesaloud.com/.well-known/agent-skills/index.json`.
 Current harness skill documentation:
 [Codex](https://learn.chatgpt.com/docs/build-skills),
 [Claude Code](https://code.claude.com/docs/en/skills),
@@ -66,13 +66,13 @@ Current harness skill documentation:
 Download the compatible standalone CLI directly:
 
 ```text
-https://languagegym.app/downloads/language-gym-lesson.zip
+https://linesaloud.com/downloads/lines-aloud-lesson.zip
 ```
 
-(Pass `--app URL` to point at a custom Language Gym deployment instead of
-`https://languagegym.app`.)
+(Pass `--app URL` to point at a custom Lines Aloud deployment instead of
+`https://linesaloud.com`.)
 
-Extract it and run `node /path/to/language-gym-lesson.mjs help`, then `doctor`.
+Extract it and run `node /path/to/lines-aloud-lesson.mjs help`, then `doctor`.
 It requires Node 24+ and host `ffmpeg`/`ffprobe`. `doctor` checks Docker,
 Compose, daemon access, and compatible aligner readiness. The download includes
 the local MMS-FA aligner source and portable Docker setup in
@@ -80,7 +80,7 @@ the local MMS-FA aligner source and portable Docker setup in
 copied workspace can adopt existing audio, align, validate, and pack without an
 app account or paid model call once the local tools/model are installed.
 
-This public repository contains instructions and format examples. Language Gym
+This public repository contains instructions and format examples. Lines Aloud
 distributes the compatible CLI bundle directly; it does not need to expose its
 private server implementation or learner data.
 
@@ -89,10 +89,10 @@ private server implementation or learner data.
 Run:
 
 ```sh
-language-gym-lesson auth login --app https://languagegym.app
+lines-aloud-lesson auth login --app https://linesaloud.com
 ```
 
-Sign into Language Gym in your browser, check the account and matching
+Sign into Lines Aloud in your browser, check the account and matching
 connection code, then approve. On a remote or headless machine use
 `--no-browser` and open the printed link yourself. Requested scopes:
 
@@ -125,7 +125,7 @@ through recording and delivery.
 Ask your agent: “Use generate-lesson to interview me about describing my job in
 Croatian at B2. Let me develop connected answers, use natural everyday speech,
 and show me the draft before audio. Use my chosen speech provider with an
-explicit budget, then add the finished lesson to my connected Language Gym account.”
+explicit budget, then add the finished lesson to my connected Lines Aloud account.”
 
 Existing text and recordings are supported too. Honor explicit requests to
 preserve an original rather than adapting it into a new dialogue.
