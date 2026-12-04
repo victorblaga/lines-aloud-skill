@@ -38,7 +38,9 @@ provider HTTP payloads or add spoken `Speaker1:` prefixes. Keep draft text pure
 target-language speech. Send no pacing, delivery, emotion or style directions;
 leave those choices to the model and keep the explicit speaker-to-voice bindings.
 For the existing Croatian pairing use Orus for the male voice and Kore for the
-female voice, unless the learner chooses another supported voice.
+female voice, unless the learner chooses another supported voice. When connected,
+`context`'s `voiceDefaults.learner` and `voiceDefaults.partner` supply the
+profile defaults (`monologue` uses only `draft.voices.primary`).
 
 Google has separate access routes. Choose explicitly:
 
