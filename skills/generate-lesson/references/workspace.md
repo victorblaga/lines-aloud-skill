@@ -1,5 +1,49 @@
 # Workspace files
 
+## Connected context (`context`)
+
+When connected with `context:read`, fetch learner state before drafting:
+
+```sh
+lines-aloud-lesson context --app URL --language CODE [--island ID] --output FILE
+```
+
+The command writes JSON with `0600` permissions using exclusive creation (`wx`),
+so pass a new output path (or remove an existing file first). Key
+`AgentLessonContext` fields returned by `GET /api/agent/context`:
+
+- `version` (`1`), `capturedAt`, `language` (including `romanization` config),
+  `baseLanguage`, `baseLanguageByTarget?`
+- `learner` (`{ name, gender, grammarGender? }`), `partner` (`{ name? }`),
+  `voiceDefaults` (`{ learner, partner, source }`)
+- `level`, `calibration`
+- `personalFacts`: up to `150` durable facts kept oldest-first (`<= 1000` chars
+  each; inspect `limits.personalFacts`)
+- `recentFriction`: up to `3` active decayed trouble spots (`score >= 1.5`,
+  14-day half-life, 30-day expiry) with `{ key, label, kind, meaning?, score,
+  lastHardAt, lastSeenAt }`
+- `islands`: up to `100` owned islands (`{ id, title, description }`)
+- `islandExtension` (returned when `--island ID` is passed for an owned island
+  in that language): `{ islandId, title, description, languageCode, totalUnits,
+  omittedLessonCount, stageCounts: { mastered, recalled, building, new },
+  lessons, recombinationPool }`. `lessons` samples up to `16` units (first `4`
+  plus latest `12` when `totalUnits > 16`) with `{ id, sequence, title,
+  description, level, kind, sentenceCount, stage, beatGists? }`.
+  `recombinationPool` holds up to `36` familiar items from up to `8` prioritized
+  units (`mastered`, then `recalled`, then `building`, then `new`) with
+  `{ text, meaning, kind: "expression" | "grammar" | "word", countingForm?,
+  stage }`.
+- `lessons`: up to `100` `AgentLessonSummary` rows with `{ id, title, islandId,
+  level, listenCount, practiceCount, confidentlyClosed, recallDueAt,
+  remedialListen, lowRetentionListen, relearning?, unlocked? }`.
+- `limits`: `{ islands, lessons, personalFacts }` truncation metadata.
+
+External CLI authoring and `import` (`POST /api/import` for prepared lessons)
+charge **0 Lines Aloud lesson credits**, so take generous multi-turn interview
+depth and full island recombination locally.
+
+## Workspace initialization and `draft.json`
+
 Run `init` first. Keep the generated `workspace.json` version, bundle ID and
 creation time. Its language, level and method must agree with the draft. Use
 full language names for a readable import preview (`--language-name Croatian
@@ -7,7 +51,8 @@ full language names for a readable import preview (`--language-name Croatian
 IDs to this file.
 
 `draft.json` is an untimed lesson. Here is a small conversation showing the
-required structure; a normal lesson contains more material:
+required structure and optional `paragraphs` / `learnerGrammarGender` fields; a
+normal lesson contains more material:
 
 ```json
 {
@@ -17,8 +62,12 @@ required structure; a normal lesson contains more material:
   "method": "conversation",
   "speakers": {
     "partner": "Ana", "learner": "Victor",
-    "partnerGender": "female", "learnerGender": "male"
+    "partnerGender": "female", "learnerGender": "male",
+    "learnerGrammarGender": "masculine"
   },
+  "paragraphs": [
+    { "id": "p1", "gist": "Deciding to grab coffee after work" }
+  ],
   "voices": { "primary": "Orus", "secondary": "Kore" },
   "sentences": [
     { "id": "s1", "paragraph": "p1", "speaker": "Ana", "turnRole": "prompt",
@@ -33,10 +82,20 @@ required structure; a normal lesson contains more material:
 ```
 
 Use unique stable sentence IDs. Paragraph IDs must be contiguous: once a new
-paragraph starts, do not return to an earlier one. Every dialogue row names one
-of the mapped speakers and uses that person's role, including their questions.
-For a monologue use `kind`/`method` equal to `monologue`, only a primary voice,
-and omit speaker/role fields.
+paragraph starts, do not return to an earlier one. Optional `paragraphs: [{ id,
+gist }]` (`<= 12` beats/rounds recommended, schema max `100`; `gist` `1..200`
+chars) carries concise `4–10` word learner-base-language summaries per beat
+(`p1..p5`) or Cups round (`r1..rN`); every `paragraphs[].id` must be unique and
+match at least one sentence's `paragraph` ID. In `conversation` (`A2–C2`), start
+a new beat only at a clean speaker-turn boundary so consecutive entries by one
+speaker stay in the same beat.
+
+Every dialogue row names one of the mapped speakers and uses that person's
+role, including their questions. Optional `speakers.learnerGrammarGender`
+accepts `"masculine"`, `"feminine"`, or `"neutral"` (use `"neutral"` when the
+learner prefers neutral agreement rather than coercing to masculine). For a
+monologue use `kind`/`method` equal to `monologue`, only a primary voice, and
+omit speaker/role fields.
 
 When `method` is `"cups"` (mandatory for `A0`, `unknown`, and `A1` dialogues):
 - Every sentence requires integer `round >= 1` (`1`–`12` in schema; normally
@@ -99,18 +158,20 @@ And an example Croatian `"grammar"` entry for a periphrastic verb tense (`"Juče
 
 This hash matches the exact first example; use `tokens` for your own draft and
 add complete entries for every other sentence. Cover every token in order; do not omit function words or tense/mood helpers. Each
-word requires a contextual gloss (gloss helper clitics by role such as `"past helper (1st sg.)"`, not as pronouns like `"I"`), lemma, clean original-script `countingForm`,
-part of speech and grammatical form. The counting form is the plain dictionary
-headword, with no grammar labels, pronunciation or explanatory annotations.
+word requires a contextual gloss (gloss helper clitics by role such as `"past helper (1st sg.)"`, not as pronouns like `"I"`), lemma, completely plain original-script `countingForm`,
+part of speech and grammatical form. Keep `countingForm` free of grammar labels,
+gender/aspect tags, pronunciation annotations, parentheses, and `/` tags (for
+example, write `uzeti` or `kava`, never `uzeti (pf. / uzimati)` or `kava (f.)`).
 Existing older lessons without this field remain readable; always supply it
 when authoring new vocabulary or repairing existing vocabulary metadata.
 Expressions require unique local IDs, `"kind": "lexical"` or `"kind": "grammar"`,
 sorted token indices, a canonical form, their clean `countingForm` and contextual
 meaning. Only `"kind": "lexical"` (or omitted `kind`) counts as an expression
-in practice statistics — use it solely for true dictionary multi-word units
+in practice statistics: use it solely for true dictionary multi-word units
 (intrinsic reflexives/phrasals stopping at any governed preposition, fixed
 connectors, genuine idioms) and include compound-tense auxiliaries inside that
-single lexical entry instead of adding a redundant grammar entry. Use
+single lexical entry instead of adding a redundant grammar entry. Validation
+rejects single-word non-CJK `countingForm` values tagged `"kind": "lexical"`. Use
 `"kind": "grammar"` for periphrastic verb tenses (`sam došao` -> `"doći"`) or
 discontinuous helper particles (`…一点`); those count as their separate
 constituent words in `words[]`, never as expressions. Never merge free
@@ -225,10 +286,14 @@ Every reading's scheme must match the language setup. Author all required
 readings before validation; do not copy a new `sourceText` onto an old reading
 to bypass staleness checks.
 
-The CLI packages reading-bearing, counting-form/kind-bearing, or hint-bearing lessons as prepared format v2; older v1-only
-readers cannot import them. Keep using the CLI's validation and packing rather
-than changing a bundle version or manifest by hand. Existing lessons without
-readings, hints, or counting metadata retain the v1 contract.
+The CLI packages lessons containing `paragraphs` (`beatGists`), readings
+(`romanization` or `groups`), `countingForm`, expression `kind`, or `hints` as
+prepared format **v2** (`manifest.version: 2`, carrying `paragraphs` from
+`draft.json` through `align` into `lesson.json`); older v1-only readers cannot
+import v2 bundles. Keep using the CLI's validation and packing rather than
+changing a bundle version or manifest by hand. Lessons omitting readings,
+`paragraphs`, `hints`, and counting/kind metadata retain the **v1** contract
+(`manifest.version: 1`).
 
 Author `"hints": [{ "indices": [...] }, ...]` on every `lexicon` entry (`0..2`
 entries in schema; supply `1–2` when `tokens.length >= 2` and `[]` when

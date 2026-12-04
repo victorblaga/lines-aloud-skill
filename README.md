@@ -9,7 +9,9 @@ The agent interviews you or adapts source material and writes the lesson and
 contextual vocabulary. The standalone Lines Aloud CLI handles speech,
 alignment, validation, ZIP packaging, and optional app access. Text uses your
 agent's own model access; speech uses your local credentials or an existing
-recording. The hosted app does not pay for generation.
+recording. Authoring through the CLI and importing prepared lessons spend **0**
+Lines Aloud lesson credits, so local workflows can take generous multi-turn
+interview depth, full island recombination, and careful revision passes.
 
 ## Quick setup
 
@@ -96,9 +98,12 @@ Sign into Lines Aloud in your browser, check the account and matching
 connection code, then approve. On a remote or headless machine use
 `--no-browser` and open the printed link yourself. Requested scopes:
 
-- `context:read` for selected-language level, recorded facts, islands, lesson
-  summaries, and per-lesson practice and review status.
-- `lessons:import` for adding complete private lessons.
+- `context:read` for selected-language level, up to `150` recorded personal
+  facts, active friction items (`recentFriction`), islands (plus optional
+  detailed `islandExtension` snapshots via `context --island ID`), lesson
+  summaries with practice, review, `relearning`, and `unlocked` status, and
+  profile defaults (`voiceDefaults` and `learner.grammarGender`).
+- `lessons:import` for adding complete private lessons (`0` lesson credits).
 
 The CLI saves the token in protected config outside lesson workspaces, bound to
 the exact app origin. Use `auth status` to check it and `auth logout` to revoke
@@ -108,17 +113,19 @@ argument. Tokens expire and can be revoked; they grant no Studio, public
 publication, account management, or practice-recording permissions.
 
 The agent discovers your saved connection with `auth status`, reads your level
-and learning context, prepares the lesson locally, then imports it privately by
-default. It returns the lesson title and app link while keeping the ZIP as a
-backup. New lessons join a relevant existing language island, or create/reuse
-one named for the lesson's topic with `import --island-title "TITLE"`. Ask for
-an unassigned lesson to omit grouping, or a ZIP only / no upload to keep the
-work local. Multiple saved apps require an explicit choice; a read-only
-connection cannot upload. ZIPs exclude credentials, source interviews, and
-private provider-operation files. Authoring uses that context and the selected
-workspace, not an application checkout or an old local database. Vocabulary is
-saved in validated, resumable sentence batches; an approved draft continues
-through recording and delivery.
+and learning context (`context --app URL --language CODE [--island ID] --output
+FILE`), prepares the lesson locally (including optional `paragraphs[].gist` beat
+summaries for prepared format v2), then imports it privately by default at zero
+app credit cost. It returns the lesson title and app link while keeping the ZIP
+as a backup. New lessons join a relevant existing language island, or
+create/reuse one named for the lesson's topic with `import --island-title
+"TITLE"`. Ask for an unassigned lesson to omit grouping, or a ZIP only / no
+upload to keep the work local. Multiple saved apps require an explicit choice; a
+read-only connection cannot upload. ZIPs exclude credentials, source interviews,
+and private provider-operation files. Authoring uses that context and the
+selected workspace, not an application checkout or an old local database.
+Vocabulary is saved in validated, resumable sentence batches; an approved draft
+continues through recording and delivery.
 
 ## Try it
 
@@ -133,10 +140,10 @@ preserve an original rather than adapting it into a new dialogue.
 The CLI supports local Gemini, OpenAI Realtime, and official Azure Speech, plus
 audio from other available tools. An explicit `--env-file PATH` loads your own
 API keys locally; app login and speech credentials are separate. Two-speaker
-Gemini lessons automatically use your profile's male/female voice pairing,
-defaulting to Orus and Kore when no profile defaults exist. Choose voices using
-actual language support and listening preferences; do not assume a subscription
-grants API credentials or credits.
+Gemini lessons automatically use your profile's `voiceDefaults` pairing,
+defaulting to Orus and Kore when no profile defaults exist. Monologues use only
+`voices.primary`. Choose voices using actual language support and listening
+preferences; do not assume a subscription grants API credentials or credits.
 See [speech choices](skills/generate-lesson/references/speech.md) and
 [workspace examples](skills/generate-lesson/references/workspace.md).
 

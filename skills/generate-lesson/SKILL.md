@@ -37,11 +37,21 @@ checks the connection; `auth logout --app URL` revokes it. `context:read` allows
 reading learning context; `lessons:import` allows adding prepared private
 lessons. Pre-created tokens via `auth set --app URL --token-stdin` remain
 supported. Keep tokens outside lesson files, shell arguments, transcripts and
-ZIPs. Fetch `context --app URL --language CODE --output FILE` for only the
-requested language and use its level, facts, islands, and lesson practice/review
-status. Name the destination account briefly when starting a connected lesson.
-Do not require the learner to repeat their app address or profile when the saved
-connection provides them.
+ZIPs. Fetch `context --app URL --language CODE [--island ID] --output FILE` for
+only the requested language and use its level, `personalFacts` (up to `150`),
+`recentFriction`, `islands`, `islandExtension` (returned when `--island ID` is
+passed), `lessons[]` (`relearning` and `unlocked` flags alongside practice/review
+fields), `learner.grammarGender`, and `voiceDefaults`; see
+[workspace files](references/workspace.md) for the exact payload schema. Name
+the destination account briefly when starting a connected lesson. Do not require
+the learner to repeat their app address or profile when the saved connection
+provides them.
+
+External CLI authoring and prepared-lesson imports spend **0 Lines Aloud lesson
+credits**: text uses your own agent subscription, and speech uses local
+credentials or existing/Edge audio. Use generous multi-turn interview/revision
+depth, inspect `--island ID` context whenever extending an island, and run full
+recombination and self-review passes before locking the draft.
 
 The workflow can start without an account, cloud database or app connection.
 Use `init` for new work; resume an existing workspace rather than replacing it.
@@ -65,17 +75,32 @@ or an unreachable daemon needs setup, not a paid recording attempt.
 
 ## Gather and write
 
-Read the learner's known level, interests, recorded facts and `context`'s
-`lessons[]` summaries and mastery/scheduling fields (`listenCount`,
-`practiceCount`, `confidentlyClosed`, `recallDueAt`, `remedialListen`,
-`lowRetentionListen`) when available. Use them when deciding whether to
-introduce a brand-new topic (when existing lessons are progressing smoothly or
-`confidentlyClosed`) or reinforce weak, overdue (`recallDueAt`), or
-warmup-flagged (`remedialListen`, `lowRetentionListen`) lessons by recycling
-their vocabulary. Ask one concrete question at a time about missing information
-that matters. Do not make them repeat facts already supplied.
-For source material, establish whether they want faithful preservation (`keep`),
-adaptation to their level, or several focused lessons.
+Read the learner's known level, interests, `personalFacts` (up to `150`),
+`recentFriction` (top active decayed trouble spots), and `context`'s `lessons[]`
+summaries and scheduling fields (`listenCount`, `practiceCount`,
+`confidentlyClosed`, `recallDueAt`, `remedialListen`, `lowRetentionListen`,
+`relearning`, `unlocked`) when available. When targeting or expanding an
+existing island, pass `--island ID` to `context` to load `islandExtension`
+(`totalUnits`, `omittedLessonCount`, `stageCounts`, up to `16` sampled `lessons`
+with `beatGists`, and up to `36` familiar `recombinationPool` entries across
+mastered, recalled, and building tiers).
+
+Use that context with the 7-dimension Island Radar (people and roles, setting,
+core tasks/problems, register and tone, key frames/grammar, familiar vocabulary
+to recombine, and next realistic situation) to decide whether to introduce a
+brand-new topic (when existing lessons are progressing smoothly or
+`confidentlyClosed`) or reinforce weak, overdue (`recallDueAt`),
+`relearning`, or warmup-flagged (`remedialListen`, `lowRetentionListen`) angles.
+When extending an island, propose one concrete uncovered scene tied to
+`personalFacts` and invite confirmation or a pivot instead of asking vague meta
+questions; take generous depth-first turns on that scene (setting and
+interlocutor, complication or snag, reaction and resolution). If the learner
+shares a real off-script moment ("what just came up"), preserve their exact
+reported phrase or snag verbatim and weave it into the scene's complication
+beats. Ask one concrete question at a time about missing information that
+matters; do not make them repeat facts already supplied. For source material,
+establish whether they want faithful preservation (`keep`), adaptation to their
+level, or several focused lessons.
 
 Reuse the selected language's recorded reading convention and spoken variety.
 For Mandarin, use pinyin with tone marks automatically; do not ask whether to
@@ -87,40 +112,64 @@ for readings, word boundaries and constituent meanings.
 
 Read [authoring rules](references/authoring.md) before creating or adapting a
 draft and when writing its contextual vocabulary. These carry the app's spoken
-register, 3-tier dialogue progression (`1-2-3 Cups` at `A0–A1`, `Guided
-Everyday Conversation` at `A2`, `Natural Learner-Led Conversation` at `B1–C2`),
-casting and lexicon requirements. Read [workspace files](references/workspace.md)
-for the untimed draft and bound lexicon format. Write `draft.json` in the
-workspace with stable practice IDs. Unless an explicit format or
-faithful-preservation (`keep`) request overrides it:
+register, 5-tier discourse progression (`1-2-3 Cups` at `A0–A1`, `Guided
+Everyday Conversation` at `A2`, `Connected Everyday Conversation` at `B1`,
+`Natural Everyday Nuance` at `B2`, and `Fluent Colloquial Flow` at `C1–C2`),
+level-aware monologues, optional `register` (`auto`, `casual`, `neutral`,
+`formal`), casting (`learner.grammarGender` including `neutral`), `P5`
+recombination, `P7` friction salting, and lexicon/hint requirements. Read
+[workspace files](references/workspace.md) for the untimed draft (including
+`paragraphs: [{ id, gist }]`), bound lexicon, and prepared v2 bundle format.
+Write `draft.json` in the workspace with stable practice IDs. Unless an explicit
+format or faithful-preservation (`keep`) request overrides it:
 
 - `A0` (`absolute_beginner`, `unknown`) and `A1`: use `method: "cups"`
-  (high-repetition pattern dialogue; `Short` is the default length, `Standard`
-  is optional).
+  (high-repetition pattern dialogue with explicit odd `1,3,5` partner `prompt`
+  turns and even `2,4,6` learner `response` turns, `1:1` sentence alternation per
+  cup function; `Short` is the default length, `Standard` is optional).
 - `A2`: use `method: "conversation"` as a **Guided Everyday Conversation**
-  (`Standard` default, `Short` optional) with simple everyday constructs and
-  natural exchanges instead of mechanical 6-Cup drills.
-- `B1–C2`: use `method: "conversation"` as a **Natural Learner-Led
-  Conversation** (`Standard` default, `Short` optional).
+  (`Standard` default, `Short` optional) with simple everyday tenses, single
+  clauses, basic connectors, and `3–4×` word echo instead of mechanical Cups.
+- `B1`: use `method: "conversation"` as a **Connected Everyday Conversation**
+  (`Standard` default, `Short` optional) combining everyday narration, past
+  anecdotes, practical requests, and clear connectors without multi-clause
+  academic syntax.
+- `B2`: use `method: "conversation"` as **Natural Everyday Nuance &
+  Perspective** (`Standard` default, `Short` optional) with colloquial hedging,
+  polite disagreement/pushback, real-time repairs, pros/cons, and conditionals.
+- `C1–C2`: use `method: "conversation"` as **Fluent Colloquial & Idiomatic
+  Flow** (`Standard` default, `Short` optional) with natural fillers, implicit
+  topic shifts, pragmatic softeners, understated humor/irony, and lively partner
+  pushback, mixing crisp exchanges with reflective multi-sentence arcs while
+  keeping every single sentence breathable.
 
-Honor an explicit format (e.g. `monologue`) or faithful-preservation (`keep`)
-request, and leave existing recorded lessons untouched. When faithfully
-preserving a source transcript (`keep`), auto-detect whether it is a 1-speaker
-monologue (`kind`/`method: "monologue"`) or a 2-speaker dialogue
-(`kind: "dialogue"`, `method: "conversation"`, stripping speaker labels onto
-`speaker` and `turnRole` fields) from the source transcript.
+Honor an explicit format (e.g. level-aware `monologue`) or
+faithful-preservation (`keep`) request, and leave existing recorded lessons
+untouched. When faithfully preserving a source transcript (`keep`), auto-detect
+whether it is a 1-speaker monologue (`kind`/`method: "monologue"`) or a
+2-speaker dialogue (`kind: "dialogue"`, `method: "conversation"`, stripping
+speaker labels onto `speaker` and `turnRole` fields) from the source transcript.
+Follow strict authoring precedence: (1) everyday spoken register and real
+facts, (2) CEFR level control, breathability, `1:1` translation alignment, and
+requested register, (3) `P5` recombination from `islandExtension.recombinationPool`
+(weave familiar items naturally where they fit the scene; never force awkward
+reuse), and (4) `P7` light friction salting from `recentFriction` (at most `1–2`
+targets per lesson into natural new contexts, skipping any item that feels
+forced). Include `paragraphs: [{ id, gist }]` (`<= 12` beats/rounds, concise
+`4–10` word base-language summaries matching contiguous sentence `paragraph`
+IDs, started only at clean speaker-turn boundaries in conversations).
 
 ### Level Sizing & Method Table
 
 | Level | Method & tier | Default length | `Short` (chunks · new vocab) | `Standard` (chunks · new vocab) | Per-chunk cap | Turn structure |
 | --- | --- | --- | --- | --- | --- | --- |
-| `A0` (`absolute_beginner`, `unknown`) | `cups` (high-repetition pattern dialogue) | `Short` | `10–12` (`12`, `2` rounds) · `3–5` new words | `16–20` (`18`, `3` rounds) · `4–6` new words | `<= 6` words / `<= 10` CJK chars | `1:1` alternation (`1` complete sentence/turn) |
-| `A1` | `cups` (high-repetition pattern dialogue) | `Short` | `10–12` (`12`, `2` rounds) · `4–6` new words | `18–22` (`20`, `3` rounds) · `6–8` new words | `<= 8` words / `<= 13` CJK chars | `1:1` alternation (`1` complete sentence/turn) |
+| `A0` (`absolute_beginner`, `unknown`) | `cups` (high-repetition pattern dialogue) | `Short` | `10–12` (`12`, `2` rounds) · `3–5` new words | `16–20` (`18`, `3` rounds) · `4–6` new words | `<= 6` words / `<= 10` CJK chars | `1:1` alternation (`1` complete sentence/turn; partner `1,3,5` / learner `2,4,6`) |
+| `A1` | `cups` (high-repetition pattern dialogue) | `Short` | `10–12` (`12`, `2` rounds) · `4–6` new words | `18–22` (`20`, `3` rounds) · `6–8` new words | `<= 8` words / `<= 13` CJK chars | `1:1` alternation (`1` complete sentence/turn; partner `1,3,5` / learner `2,4,6`) |
 | `A2` | `conversation` (Guided Everyday Conversation) | `Standard` | `10–14` (`12`) · `4–6` new words | `20–24` (`24`) · `8–10` new words | `<= 10` words / `<= 16` CJK chars | `1–2` short sentences/turn |
-| `B1` | `conversation` (Natural Learner-Led Conversation) | `Standard` | `10–14` (`12`) · `5–7` new words/collocations | `20–25` (`22`) · `8–12` new words/collocations | `<= 11` words / `<= 18` CJK chars | `1–3` consecutive sentences/turn |
-| `B2` | `conversation` (Natural Learner-Led Conversation) | `Standard` | `10–15` (`12`) · `5–8` new words/collocations | `22–26` (`25`) · `10–14` new words/collocations | `<= 12` words / `<= 22` CJK chars | `1–4` consecutive sentences/turn |
-| `C1` | `conversation` (Natural Learner-Led Conversation) | `Standard` | `10–15` (`12`) · `5–8` new words/collocations | `28–34` (`30`) · `12–16` new words/collocations | `<= 15` words / `<= 26` CJK chars | `1–4` consecutive sentences/turn |
-| `C2` | `conversation` (Natural Learner-Led Conversation) | `Standard` | `10–15` (`12`) · `5–8` new words/collocations | `28–34` (`32`) · `12–16` new words/collocations | `<= 15` words / `<= 26` CJK chars | `1–4` consecutive sentences/turn |
+| `B1` | `conversation` (Connected Everyday Conversation) | `Standard` | `10–14` (`12`) · `5–7` new words/collocations | `20–25` (`22`) · `8–12` new words/collocations | `<= 11` words / `<= 18` CJK chars | `1–3` consecutive sentences/turn |
+| `B2` | `conversation` (Natural Everyday Nuance) | `Standard` | `10–15` (`12`) · `5–8` new words/collocations | `22–26` (`25`) · `10–14` new words/collocations | `<= 12` words / `<= 22` CJK chars | `1–4` consecutive sentences/turn |
+| `C1` | `conversation` (Fluent Colloquial Flow) | `Standard` | `10–15` (`12`) · `5–8` new words/collocations | `28–34` (`30`) · `12–16` new words/collocations | `<= 15` words / `<= 26` CJK chars | `1–4` consecutive sentences/turn |
+| `C2` | `conversation` (Fluent Colloquial Flow) | `Standard` | `10–15` (`12`) · `5–8` new words/collocations | `28–34` (`32`) · `12–16` new words/collocations | `<= 15` words / `<= 26` CJK chars | `1–4` consecutive sentences/turn |
 
 Present the draft for content review before spending money on its recording.
 Honor review already given for an existing draft: resume from its approved text
@@ -132,21 +181,23 @@ exact indices/hashes and whole-draft completion counts. Author the returned
 entries in a batch JSON file, then `lexicon merge DIR --file BATCH.json` to
 validate and save them atomically. Repeat until `remainingCount` is zero.
 Every token needs its contextual gloss, lemma, part of speech, grammatical
-form and a clean original-script `countingForm`; gloss pure tense/mood
+form and a completely plain original-script `countingForm` (zero parenthetical
+grammar, gender, aspect, or pronunciation annotations, and zero `/` tags, so
+`P2` recall hints reveal clean base forms); gloss pure tense/mood
 auxiliary clitics (such as Croatian `sam/si/je/smo/ste/su`, `ću/ćeš`, `bih/bi`)
 by their grammatical role (e.g. `past helper (1st sg.)`), not as bare subject
 pronouns (`I`, `they`). Whole-word groups and multi-word units also need
 `countingForm`; keep pronunciation and grammatical annotations out of this
 identity. Tag each entry in `expressions` with `"kind": "lexical"` for true
 dictionary multi-word units (intrinsic reflexives/phrasals stopping at any
-governed preposition, fixed connectors, genuine idioms — never free arguments,
+governed preposition, fixed connectors, or genuine idioms, never free arguments,
 literal verb+object, copula+adjective/noun, or whole clauses) or
 `"kind": "grammar"` for periphrastic helper+verb inflections (which count as their
 separate constituent words rather than expressions). Alongside `words`,
 `groups`, and `expressions`, author 2-step progressive recall `hints`
 (`"hints": [{ "indices": [...] }, { "indices": [...] }]`) in every `lexicon
 merge` batch: supply `1–2` disjoint sorted 0-based token-index objects when
-`tokens.length >= 2` (`[]` for 1-token sentences), leaving at least one token
+`tokens.length >= 2` (`[]` for `<= 1` token), leaving at least one token
 unrevealed and keeping multi-character `groups` intact; see
 [authoring rules](references/authoring.md) and
 [workspace files](references/workspace.md). For a language using
@@ -166,8 +217,10 @@ For a normal two-speaker Gemini lesson, choose the male/female pairing
 automatically. Use the connected profile's `voiceDefaults.learner` and
 `voiceDefaults.partner` as `draft.voices.primary` and `draft.voices.secondary`.
 Without profile defaults, use Orus for the learner and Kore for the partner.
-Honor an explicit casting choice or supplied recording. Do not require the
-learner to name voices or approve the routine default pairing.
+For a monologue, use only `draft.voices.primary`. Set `speakers.learnerGrammarGender`
+from context's `learner.grammarGender` when present (`masculine`, `feminine`, or
+`neutral`). Honor an explicit casting choice or supplied recording. Do not
+require the learner to name voices or approve the routine default pairing.
 
 Leave speech pacing and delivery to the provider. Keep explicit speaker/voice
 bindings, but add no slow, calm, clear, emotional or other style directions.
