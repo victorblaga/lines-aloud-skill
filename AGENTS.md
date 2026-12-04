@@ -40,7 +40,7 @@ Symlink `<repo>/skills/generate-lesson` (which includes `references/` and
 `agents/`) into the active agent's user skills directory. Do not replace an
 unrelated custom directory that is not already a `generate-lesson` symlink
 without asking first. If multiple harness directories already exist on the
-machine, symlink into each present one so switching agents works seamlessly:
+machine, symlink into each present one so switching agents works without extra setup:
 
 | Harness | Config check | Skill symlink target |
 | --- | --- | --- |
@@ -130,7 +130,7 @@ Default app URL is `https://linesaloud.com` unless the user specifies another
      clear it first (`lines-aloud-lesson auth logout --app https://linesaloud.com`,
      or `auth clear --app https://linesaloud.com` if already revoked on the
      server) because `auth login` refuses to overwrite an existing saved entry.
-2. Otherwise run `auth login` **in the background** — do not wait synchronously
+2. Otherwise run `auth login` **in the background**: do not wait synchronously
    for it to exit first, because `auth login` keeps an in-memory PKCE
    `codeVerifier` and blocks polling for up to 10 minutes while waiting for
    browser approval (killing or timing out the command discards the pending
