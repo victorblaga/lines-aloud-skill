@@ -48,9 +48,12 @@ compatible request, speaker metadata and voice bindings. Do not handwrite
 provider HTTP payloads or add spoken `Speaker1:` prefixes. Keep draft text pure
 target-language speech. Send no pacing, delivery, emotion or style directions;
 leave those choices to the model and keep the explicit speaker-to-voice bindings.
-Without profile defaults, use Orus (male) and Kore (female) unless the learner
+Without profile defaults, use `Orus` (male) and `Kore` (female) unless the learner
 chooses another supported voice (`voices.secondary` must differ from
-`voices.primary` in a dialogue). When connected, `context`'s
+`voices.primary` in a dialogue). Keep valid Studio preset IDs (`Orus`, `Charon`,
+`Puck`, `Fenrir`, `Iapetus`, `Kore`, `Aoede`, `Leda`, `Zephyr`, `Callirrhoe`) in
+`draft.voices`; pass any other prebuilt Gemini voice from `voices --provider gemini`
+with `render --learner-voice` / `--partner-voice`. When connected, `context`'s
 `voiceDefaults.learner` and `voiceDefaults.partner` supply the profile defaults
 (`monologue` uses only `draft.voices.primary`).
 

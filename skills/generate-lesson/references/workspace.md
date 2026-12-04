@@ -318,7 +318,7 @@ Run `validate DIR` before audio work. After `audio --file` or `render`, run
 with `48 kHz` zero-crossing snapping) using exact audio bytes and
 `draft.sentences[].text` to generate `alignment-input.json`, `alignment.json`,
 and timed `lesson.json` (keeping `draft.json` untimed). Inspect `report`
-(`warnings`, `low_confidence_ids`, `matched_fraction`) and check beginning,
+(`warnings`, `lowConfidenceIds`, `matchedFraction`) and check beginning,
 middle, and end audio boundaries before running `validate DIR --ready` and
 `pack DIR --output FILE.zip`. All authoritative export files are selected by the
 CLI; never add `.local`, source interviews, credentials or provider response

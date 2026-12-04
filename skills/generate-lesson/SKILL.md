@@ -226,8 +226,8 @@ forced alignment with `48 kHz` zero-crossing boundary snapping) and exact setup
 commands in `aligner/README.md`. Then run `align` against that local loopback
 service (`http://127.0.0.1:8091` by default) using pure spoken `sentence.text`
 only. Subtitle times, estimated durations and evenly spaced chunks are not
-acoustic alignment. Inspect the report (`warnings`, `low_confidence_ids`,
-`matched_fraction`) and check beginning, middle, and end audio boundaries before
+acoustic alignment. Inspect the report (`warnings`, `lowConfidenceIds`,
+`matchedFraction`) and check beginning, middle, and end audio boundaries before
 packing. Changed spoken text, ordering, voices or audio needs fresh alignment.
 
 ## Deliver
