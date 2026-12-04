@@ -38,20 +38,18 @@ reading learning context; `lessons:import` allows adding prepared private
 lessons. Pre-created tokens via `auth set --app URL --token-stdin` remain
 supported. Keep tokens outside lesson files, shell arguments, transcripts and
 ZIPs. Fetch `context --app URL --language CODE [--island ID] --output FILE` for
-only the requested language and use its level, `personalFacts` (up to `150`),
-`recentFriction`, `islands`, `islandExtension` (returned when `--island ID` is
-passed), `lessons[]` (`relearning` and `unlocked` flags alongside practice/review
-fields), `learner.grammarGender`, and `voiceDefaults`; see
-[workspace files](references/workspace.md) for the exact payload schema. Name
-the destination account briefly when starting a connected lesson. Do not require
-the learner to repeat their app address or profile when the saved connection
-provides them.
+the requested language (pass `--island ID` when targeting an existing island to
+include `islandExtension`). Use its level, `personalFacts` (up to `150`),
+`recentFriction`, `islands`, `lessons[]`, `learner.grammarGender`, and
+`voiceDefaults`; see [workspace files](references/workspace.md) for the exact
+payload schema. Name the destination account briefly when starting a connected
+lesson. Do not require the learner to repeat their app address or profile when
+the saved connection provides them.
 
 External CLI authoring and prepared-lesson imports spend **0 Lines Aloud lesson
-credits**: text uses your own agent subscription, and speech uses local
-credentials or existing/Edge audio. Use generous multi-turn interview/revision
-depth, inspect `--island ID` context whenever extending an island, and run full
-recombination and self-review passes before locking the draft.
+credits**, so take generous multi-turn interview/revision depth, inspect
+`--island ID` context whenever extending an island, and run full recombination
+and self-review passes before locking the draft.
 
 The workflow can start without an account, cloud database or app connection.
 Use `init` for new work; resume an existing workspace rather than replacing it.
@@ -75,32 +73,22 @@ or an unreachable daemon needs setup, not a paid recording attempt.
 
 ## Gather and write
 
-Read the learner's known level, interests, `personalFacts` (up to `150`),
-`recentFriction` (top active decayed trouble spots), and `context`'s `lessons[]`
-summaries and scheduling fields (`listenCount`, `practiceCount`,
-`confidentlyClosed`, `recallDueAt`, `remedialListen`, `lowRetentionListen`,
-`relearning`, `unlocked`) when available. When targeting or expanding an
-existing island, pass `--island ID` to `context` to load `islandExtension`
-(`totalUnits`, `omittedLessonCount`, `stageCounts`, up to `16` sampled `lessons`
-with `beatGists`, and up to `36` familiar `recombinationPool` entries across
-mastered, recalled, and building tiers).
-
-Use that context with the 7-dimension Island Radar (people and roles, setting,
-core tasks/problems, register and tone, key frames/grammar, familiar vocabulary
-to recombine, and next realistic situation) to decide whether to introduce a
-brand-new topic (when existing lessons are progressing smoothly or
-`confidentlyClosed`) or reinforce weak, overdue (`recallDueAt`),
-`relearning`, or warmup-flagged (`remedialListen`, `lowRetentionListen`) angles.
-When extending an island, propose one concrete uncovered scene tied to
-`personalFacts` and invite confirmation or a pivot instead of asking vague meta
-questions; take generous depth-first turns on that scene (setting and
-interlocutor, complication or snag, reaction and resolution). If the learner
-shares a real off-script moment ("what just came up"), preserve their exact
-reported phrase or snag verbatim and weave it into the scene's complication
-beats. Ask one concrete question at a time about missing information that
-matters; do not make them repeat facts already supplied. For source material,
-establish whether they want faithful preservation (`keep`), adaptation to their
-level, or several focused lessons.
+Read the learner's level, interests, `personalFacts`, `recentFriction`, `lessons[]`
+mastery/scheduling fields (`listenCount`, `practiceCount`, `confidentlyClosed`,
+`recallDueAt`, `remedialListen`, `lowRetentionListen`, `relearning`, `unlocked`),
+and `islandExtension` (when `--island ID` is passed) when available. Follow the
+7-dimension Island Radar in [authoring rules](references/authoring.md) to choose
+between a fresh scene (when prior lessons are `confidentlyClosed`) and weak or
+overdue (`recallDueAt`, `relearning`, `remedialListen`, `lowRetentionListen`)
+material. When extending an island, propose one concrete uncovered scene tied to
+`personalFacts` instead of asking vague meta questions, and take depth-first
+turns on that single scene (interlocutor and setting, snag or wrinkle, reaction
+and resolution). If the learner shares a real off-script moment ("what just came
+up"), preserve their exact reported phrasing verbatim and weave it into the
+complication beats. Ask one concrete question at a time about missing facts that
+matter without repeating supplied profile facts. For source material, establish
+whether they want faithful preservation (`keep`), adaptation to their level, or
+several focused lessons.
 
 Reuse the selected language's recorded reading convention and spoken variety.
 For Mandarin, use pinyin with tone marks automatically; do not ask whether to
@@ -110,54 +98,34 @@ recommend one and ask one question at a time. Reuse that selection for later
 lessons rather than reopening it. See [authoring rules](references/authoring.md)
 for readings, word boundaries and constituent meanings.
 
-Read [authoring rules](references/authoring.md) before creating or adapting a
-draft and when writing its contextual vocabulary. These carry the app's spoken
-register, 5-tier discourse progression (`1-2-3 Cups` at `A0–A1`, `Guided
-Everyday Conversation` at `A2`, `Connected Everyday Conversation` at `B1`,
-`Natural Everyday Nuance` at `B2`, and `Fluent Colloquial Flow` at `C1–C2`),
-level-aware monologues, optional `register` (`auto`, `casual`, `neutral`,
-`formal`), casting (`learner.grammarGender` including `neutral`), `P5`
-recombination, `P7` friction salting, and lexicon/hint requirements. Read
-[workspace files](references/workspace.md) for the untimed draft (including
-`paragraphs: [{ id, gist }]`), bound lexicon, and prepared v2 bundle format.
-Write `draft.json` in the workspace with stable practice IDs. Unless an explicit
-format or faithful-preservation (`keep`) request overrides it:
+Read [authoring rules](references/authoring.md) before drafting or annotating
+vocabulary (covering the 5-tier discourse escalation across `cups` `A0–A1` and
+`conversation` `A2` / `B1` / `B2` / `C1–C2`, level-aware monologues, `P5`
+recombination, `P7` friction salting, `learner.grammarGender`, and lexicon/hint
+rules) and [workspace files](references/workspace.md) for the `draft.json`,
+`lexicon.json`, and prepared v2 bundle schema. Write `draft.json` with stable
+practice IDs:
 
-- `A0` (`absolute_beginner`, `unknown`) and `A1`: use `method: "cups"`
-  (high-repetition pattern dialogue with explicit odd `1,3,5` partner `prompt`
-  turns and even `2,4,6` learner `response` turns, `1:1` sentence alternation per
-  cup function; `Short` is the default length, `Standard` is optional).
-- `A2`: use `method: "conversation"` as a **Guided Everyday Conversation**
-  (`Standard` default, `Short` optional) with simple everyday tenses, single
-  clauses, basic connectors, and `3–4×` word echo instead of mechanical Cups.
-- `B1`: use `method: "conversation"` as a **Connected Everyday Conversation**
-  (`Standard` default, `Short` optional) combining everyday narration, past
-  anecdotes, practical requests, and clear connectors without multi-clause
-  academic syntax.
-- `B2`: use `method: "conversation"` as **Natural Everyday Nuance &
-  Perspective** (`Standard` default, `Short` optional) with colloquial hedging,
-  polite disagreement/pushback, real-time repairs, pros/cons, and conditionals.
-- `C1–C2`: use `method: "conversation"` as **Fluent Colloquial & Idiomatic
-  Flow** (`Standard` default, `Short` optional) with natural fillers, implicit
-  topic shifts, pragmatic softeners, understated humor/irony, and lively partner
-  pushback, mixing crisp exchanges with reflective multi-sentence arcs while
-  keeping every single sentence breathable.
-
-Honor an explicit format (e.g. level-aware `monologue`) or
-faithful-preservation (`keep`) request, and leave existing recorded lessons
-untouched. When faithfully preserving a source transcript (`keep`), auto-detect
-whether it is a 1-speaker monologue (`kind`/`method: "monologue"`) or a
-2-speaker dialogue (`kind: "dialogue"`, `method: "conversation"`, stripping
-speaker labels onto `speaker` and `turnRole` fields) from the source transcript.
-Follow strict authoring precedence: (1) everyday spoken register and real
-facts, (2) CEFR level control, breathability, `1:1` translation alignment, and
-requested register, (3) `P5` recombination from `islandExtension.recombinationPool`
-(weave familiar items naturally where they fit the scene; never force awkward
-reuse), and (4) `P7` light friction salting from `recentFriction` (at most `1–2`
-targets per lesson into natural new contexts, skipping any item that feels
-forced). Include `paragraphs: [{ id, gist }]` (`<= 12` beats/rounds, concise
-`4–10` word base-language summaries matching contiguous sentence `paragraph`
-IDs, started only at clean speaker-turn boundaries in conversations).
+- Choose `method` by level unless an explicit format (`monologue`) or `keep`
+  source overrides it: `cups` at `A0` (`absolute_beginner`, `unknown`) and `A1`
+  (explicit partner `1,3,5` `prompt` / learner `2,4,6` `response` turns in strict
+  `1:1` alternation); `conversation` at `A2` (Guided Everyday), `B1` (Connected
+  Everyday), `B2` (Natural Everyday Nuance), and `C1–C2` (Fluent Colloquial
+  Flow). For `keep` sources, auto-detect 1-speaker `monologue` vs 2-speaker
+  `conversation` and strip speaker prefixes onto `speaker` and `turnRole`.
+- Keep spoken register (`auto`, `casual`, `neutral`, `formal`) as an authoring
+  conversation choice shaping phrasing and pronouns, not a `draft.json` field or
+  `--register` CLI flag.
+- Follow strict precedence: everyday spoken register and real facts > CEFR
+  level control, breathability, `1:1` translation alignment, and register > `P5`
+  natural recombination from `islandExtension.recombinationPool` > `P7` light
+  friction salting from `recentFriction` (`<= 1–2` natural weaves max; skip if
+  forced).
+- Populate `paragraphs: [{ id, gist }]` (`<= 12` beats/rounds, `4–10` word
+  base-language summaries matching contiguous sentence `paragraph` IDs, started
+  only at clean speaker-turn boundaries in conversations). See
+  [authoring rules](references/authoring.md) for full `B1`/`B2`/`C1–C2` and
+  monologue guidance.
 
 ### Level Sizing & Method Table
 
@@ -179,31 +147,23 @@ guidance to new or requested revisions; it does not reopen an approved draft.
 Complete vocabulary in small batches: `tokens DIR --pending --limit 5` returns
 exact indices/hashes and whole-draft completion counts. Author the returned
 entries in a batch JSON file, then `lexicon merge DIR --file BATCH.json` to
-validate and save them atomically. Repeat until `remainingCount` is zero.
-Every token needs its contextual gloss, lemma, part of speech, grammatical
-form and a completely plain original-script `countingForm` (zero parenthetical
-grammar, gender, aspect, or pronunciation annotations, and zero `/` tags, so
-`P2` recall hints reveal clean base forms); gloss pure tense/mood
-auxiliary clitics (such as Croatian `sam/si/je/smo/ste/su`, `ću/ćeš`, `bih/bi`)
-by their grammatical role (e.g. `past helper (1st sg.)`), not as bare subject
-pronouns (`I`, `they`). Whole-word groups and multi-word units also need
-`countingForm`; keep pronunciation and grammatical annotations out of this
-identity. Tag each entry in `expressions` with `"kind": "lexical"` for true
-dictionary multi-word units (intrinsic reflexives/phrasals stopping at any
-governed preposition, fixed connectors, or genuine idioms, never free arguments,
-literal verb+object, copula+adjective/noun, or whole clauses) or
-`"kind": "grammar"` for periphrastic helper+verb inflections (which count as their
-separate constituent words rather than expressions). Alongside `words`,
-`groups`, and `expressions`, author 2-step progressive recall `hints`
-(`"hints": [{ "indices": [...] }, { "indices": [...] }]`) in every `lexicon
-merge` batch: supply `1–2` disjoint sorted 0-based token-index objects when
-`tokens.length >= 2` (`[]` for `<= 1` token), leaving at least one token
-unrevealed and keeping multi-character `groups` intact; see
-[authoring rules](references/authoring.md) and
-[workspace files](references/workspace.md). For a language using
-romanization, author sentence readings, word and expression readings, meaningful
-word groups and displayed constituent readings/glosses together with that
-content. Do not recompute hashes merely to attach old vocabulary to changed
+validate and save them atomically until `remainingCount` is zero. For every
+sentence:
+
+- Supply each token's contextual gloss (gloss pure tense/mood helpers by role,
+  never as bare subject pronouns), `lemma`, `pos`, `form`, and a completely
+  plain original-script `countingForm` (zero parenthetical annotations or `/`
+  tags, matching `P2` plain hint reveals).
+- Tag true multi-word units in `expressions` as `"kind": "lexical"` (and split
+  periphrastic verb inflections as `"kind": "grammar"`), with plain `countingForm`.
+- Author 2-step progressive recall `hints` (`1–2` disjoint `{ "indices": [...] }`
+  spans when `tokens.length >= 2`, `[]` when `<= 1`, leaving at least one token
+  unrevealed and keeping multi-character `groups` intact), plus contextual
+  readings and `groups` when the language uses romanization.
+
+See [authoring rules](references/authoring.md) and
+[workspace files](references/workspace.md) for exclusion rules, examples, and
+schemas. Do not recompute hashes merely to attach old vocabulary to changed
 content. Run `validate` and fix actual errors before audio work.
 
 ## Choose speech and prepare
@@ -217,10 +177,14 @@ For a normal two-speaker Gemini lesson, choose the male/female pairing
 automatically. Use the connected profile's `voiceDefaults.learner` and
 `voiceDefaults.partner` as `draft.voices.primary` and `draft.voices.secondary`.
 Without profile defaults, use Orus for the learner and Kore for the partner.
-For a monologue, use only `draft.voices.primary`. Set `speakers.learnerGrammarGender`
-from context's `learner.grammarGender` when present (`masculine`, `feminine`, or
-`neutral`). Honor an explicit casting choice or supplied recording. Do not
-require the learner to name voices or approve the routine default pairing.
+For a monologue, use only `draft.voices.primary` and omit `speaker` and
+`turnRole` on every sentence; either omit `speakers` completely or, if keeping
+`speakers` to set `speakers.learnerGrammarGender` (`masculine`, `feminine`, or
+`neutral` from `context`'s `learner.grammarGender`), replace `init`'s empty
+`""` placeholder with a non-empty `speakers.learner` name (and omit
+`partner`/`partnerGender`). Honor an explicit casting choice or supplied
+recording. Do not require the learner to name voices or approve the routine
+default pairing.
 
 Leave speech pacing and delivery to the provider. Keep explicit speaker/voice
 bindings, but add no slow, calm, clear, emotional or other style directions.

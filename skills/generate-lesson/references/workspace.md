@@ -38,10 +38,6 @@ so pass a new output path (or remove an existing file first). Key
   remedialListen, lowRetentionListen, relearning?, unlocked? }`.
 - `limits`: `{ islands, lessons, personalFacts }` truncation metadata.
 
-External CLI authoring and `import` (`POST /api/import` for prepared lessons)
-charge **0 Lines Aloud lesson credits**, so take generous multi-turn interview
-depth and full island recombination locally.
-
 ## Workspace initialization and `draft.json`
 
 Run `init` first. Keep the generated `workspace.json` version, bundle ID and
@@ -94,8 +90,12 @@ Every dialogue row names one of the mapped speakers and uses that person's
 role, including their questions. Optional `speakers.learnerGrammarGender`
 accepts `"masculine"`, `"feminine"`, or `"neutral"` (use `"neutral"` when the
 learner prefers neutral agreement rather than coercing to masculine). For a
-monologue use `kind`/`method` equal to `monologue`, only a primary voice, and
-omit speaker/role fields.
+monologue (`kind`/`method` equal to `"monologue"`), use only a primary voice,
+omit `speaker` and `turnRole` on every sentence, and either omit `speakers`
+completely or (when keeping `speakers` to carry `speakers.learnerGrammarGender`)
+replace `init`'s empty `"learner": ""` placeholder with a non-empty learner
+name and omit `partner` and `partnerGender` (`lessonDraftSchema` rejects empty
+`speakers.learner`).
 
 When `method` is `"cups"` (mandatory for `A0`, `unknown`, and `A1` dialogues):
 - Every sentence requires integer `round >= 1` (`1`–`12` in schema; normally

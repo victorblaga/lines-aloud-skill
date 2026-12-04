@@ -41,9 +41,11 @@ every `translation` must match its own single `text` entry 1:1 (never merge two
 target sentences into one translation or split one target clause across two
 sentence entries).
 
-### Spoken register (`register`)
+### Spoken register
 
-Match the situation's natural register, or honor an explicit choice:
+Spoken register is an authoring conversation choice rather than a `draft.json`
+property or `--register` CLI flag; match the situation naturally or honor an
+explicit preference in phrasing and pronouns:
 
 - **`auto` (default):** infer register from the speakers' relationship and setting.
 - **`casual`:** relaxed everyday peer-to-peer speech, friendly contractions or
@@ -74,13 +76,13 @@ When `context --island ID` is available during interview and drafting:
   2. CEFR level control, per-chunk breathability, `1:1` translation alignment,
      island progression, and requested register.
   3. **`P5` island recombination:** when `islandExtension.recombinationPool` is
-     present, weave familiar expressions, grammar frames, and verbs naturally
-     where they fit the new scene (ideally in shifted tenses, negations,
-     questions, or conditionals without copying earlier lines verbatim). Target
-     roughly `4–8` natural weaves at `B2–C2` when the topic fits, and never force
-     awkward reuse.
+     present, weave `4–6` familiar items naturally across the lesson where they
+     fit the scene (up to `6–8` in longer `B2–C2` BYO-AI scenes when natural),
+     using fresh sentence slots and shifted grammatical frames (tense/aspect,
+     negation, question, or conditional) without copying earlier lines verbatim;
+     never force awkward reuse.
   4. **`P7` light friction salting:** when `recentFriction` items are present,
-     lightly salt at most `1–2` targets per lesson into genuinely natural new
+     lightly salt at most `1–2` targets per lesson into natural new
      contexts (at most roughly 1 weave per 6 sentences, `<= 1–2` weaves max).
      **Mandatory skip-if-forced rule:** zero weaves always beats one unnatural
      sentence.
@@ -266,7 +268,7 @@ sentence. Learner questions and clarifications are welcome.
     words/collocations; `Short` `10–15` chunks (`12`), `5–8` new
     words/collocations; `<= 15` words / `<= 26` CJK chars per chunk; `1–4`
     consecutive sentences per turn.
-  - Sound effortlessly conversational and culturally grounded: natural spoken
+  - Sound naturally conversational and culturally grounded: natural spoken
     fillers, implicit topic shifts, pragmatic softeners, understated humor or
     irony where appropriate, and lively or opinionated partner reactions (never
     passive Q&A), mixing crisp turn-taking with reflective multi-sentence stories
@@ -300,7 +302,7 @@ conversation turn lengths on `method: "cups"`.
 ## Level-aware monologue (`monologue`)
 
 When `monologue` is explicitly requested (or preserved from a 1-speaker `keep`
-source), write one cohesive first-person spoken talk across a café table to a
+source), write one cohesive first-person spoken talk as if speaking aloud to a
 friend or local acquaintance (like an audio voice note or casual face-to-face
 chat, never a written memoir, blog post, or essay), strictly grounded in recorded
 or supplied facts:
@@ -313,7 +315,7 @@ or supplied facts:
 - **`B1`:** routines, short anecdotes, and practical reasons explained smoothly in
   everyday voice with natural spoken transitions.
 - **`B2`:** honest trade-offs, conditions, repairs, and idiomatic commentary as if
-  chatting naturally over coffee.
+  talking candidly with a friend or acquaintance.
 - **`C1–C2`:** natural native voice note with understated humor, natural
   self-corrections, colloquial framing, and unforced pacing.
 
@@ -393,7 +395,7 @@ Expressions also need `countingForm`: their plain original-script citation form
 or construction pattern, separate from any argument or grammar annotations in
 `canonical`. Use one `…` for a variable slot: `是…吗`, `和…一起`, or `i … i …`.
 Keep fixed words and intrinsic particles; omit labels such as `(+ dat.)` or
-`(impf.)` and zero `/` alternatives. Never supply a single-word non-CJK
+`(impf.)` as well as `/` alternatives. Never supply a single-word non-CJK
 `countingForm` with `"kind": "lexical"` (split periphrastic verb inflections
 use `"kind": "grammar"`). Their existing readings remain bound to the exact
 displayed `canonical`, not to the counting form. Expressions are counted
