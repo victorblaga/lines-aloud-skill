@@ -68,9 +68,10 @@ When `context --island ID` is available during interview and drafting:
   (6) frequent vocabulary to recombine, and (7) sequence or next realistic
   situation. Propose one concrete uncovered scene tied to `personalFacts` and
   invite confirmation or a pivot; explore that one scene in depth (who, snag or
-  wrinkle, resolution). When the learner shares an off-script real-life moment
-  ("what just came up"), preserve their exact reported phrases or snags verbatim
-  and weave them into the scene's complication or trade-off beats.
+  wrinkle, resolution). Whenever the learner brings up a real-life moment, snag,
+  or exact phrase they got stuck saying in their topic or interview replies,
+  preserve their reported wording verbatim in lesson notes and weave it naturally
+  into the scene's complication or trade-off beats.
 - **Authoring precedence (strict order):**
   1. Natural spoken register ("Say It Tomorrow") and authentic learner facts.
   2. CEFR level control, per-chunk breathability, `1:1` translation alignment,
@@ -290,8 +291,13 @@ beats (`p1`..`p5`) matching the level's progression above, and populate matching
 `paragraphs: [{ id: "p1", gist: "..." }, ...]` (`<= 12` beats total, concise
 `4–10` word learner-base-language summaries per beat). Start each new beat ONLY
 at a clean speaker-turn boundary: never split one uninterrupted same-speaker turn
-across two paragraph IDs. Vary openings and arcs naturally to fit the real
-scene instead of forcing generic café small talk.
+across two paragraph IDs. Lines Aloud groups each beat's continuous audio from
+`paragraphs` for 3-pass Lag shadow (Shadow 1: `Read along` -> `Key cues` ->
+`Pure ear`; Shadow 2: `Key cues` -> `Blind flow 1` -> `Blind flow 2`) and Keep
+beat recall, where `Blind flow` hides target text and displays only the beat
+`gist`. Keep gists concrete and action-oriented in the learner's base language,
+and vary openings and arcs naturally to fit the real scene instead of forcing
+generic café small talk.
 
 For new conversation drafts, use one sentence per `sentences` entry for practice
 and alignment. A developed answer spans consecutive entries by the same speaker.
@@ -348,16 +354,19 @@ seeded from `context`'s `learner.grammarGender`) and `speakers.partnerGender`:
 - Match the partner's own speech and the learner's address of the partner to
   `partnerGender` (`"male"` masculine, `"female"` feminine).
 
-Every dialogue entry repeats its explicit speaker name and fixed role:
-`speakers.learner` always has `turnRole: "response"`, including their questions;
-`speakers.partner` always has `turnRole: "prompt"`, including their reactions.
-Roles follow names, never row parity. In `conversation` (`A2–C2` or a 2-speaker
-`keep` transcript), keep the same name and role across a multi-sentence answer;
-in `cups` (`A0–A1`), enforce strict `1:1` speaker alternation with `1` sentence
-per turn. For a `monologue` (`kind`/`method: "monologue"`, including a
-1-speaker `keep` transcript), use only the primary voice and omit `speaker` and
-`turnRole`. Voice bindings remain consistent with those speakers; the CLI
-handles provider request construction.
+Dialogue drafts require distinct non-empty `speakers.learner` and
+`speakers.partner` names (`learner !== partner`), both speakers appearing in
+`sentences`, and distinct `voices.primary` (learner) and `voices.secondary`
+(partner). Every dialogue entry repeats its explicit speaker name and fixed
+role: `speakers.learner` always has `turnRole: "response"`, including their
+questions; `speakers.partner` always has `turnRole: "prompt"`, including their
+reactions. Assign roles by speaker name rather than row parity. In
+`conversation` (`A2–C2` or a 2-speaker `keep` transcript), keep the same name
+and role across a multi-sentence answer; in `cups` (`A0–A1`), enforce strict
+`1:1` speaker alternation with `1` sentence per turn. For a `monologue`
+(`kind`/`method: "monologue"`, including a 1-speaker `keep` transcript), use
+only `voices.primary` and omit `speaker` and `turnRole`. Voice bindings remain
+consistent with those speakers; the CLI handles provider request construction.
 
 ## Complete contextual vocabulary
 
@@ -445,9 +454,11 @@ own token gloss and morphology. Add a literal explanation only for a
 nontransparent expression, and a note only when it explains useful grammar,
 register or scope.
 
-Add progressive recall hints (`"hints": [{ "indices": [...] }, ...]`) with `1–2`
-disjoint, strictly ascending 0-based token-index objects for every sentence with
-`>= 2` tokens (`[]` for `<= 1` token; schema allows `0..2` entries):
+Add progressive recall and shadow anchor hints
+(`"hints": [{ "indices": [...] }, ...]`) with `1–2` disjoint, strictly
+ascending 0-based token-index objects for every sentence with `>= 2` tokens
+(`[]` for `<= 1` token; schema allows `0..2` entries; they power `Produce &
+recall` reveals and the `Key cues` pass in 3-pass Lag shadow):
 
 - `hints[0]` reveals the strongest retrieval cue first (an idiom, lexical unit,
   phrasal/reflexive frame, or central predicate).

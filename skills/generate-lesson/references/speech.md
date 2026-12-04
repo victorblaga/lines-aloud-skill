@@ -29,18 +29,33 @@ resume; a setup check is not another audition or spending approval.
 
 ## Implemented local providers
 
-**Gemini:** `gemini-3.8-flash-tts` is the quality-focused default; Flash-Lite is a
-lower-cost option. Croatian, Chinese and English are explicitly supported.
+**Gemini:** `gemini-3.8-flash-tts` is the quality-focused default;
+`gemini-3.8-flash-lite-tts` is a lower-cost option for supported languages.
+Catalog language codes map automatically to BCP-47 locales (including `hr` ->
+`hr-HR`, `uk` -> `uk-UA`, `zh` -> `zh-CN`, `en` -> `en-US`, `de` -> `de-DE`,
+`fr` -> `fr-FR`, `es` -> `es-ES`, `pl` -> `pl-PL`, `ru` -> `ru-RU`, `ja` ->
+`ja-JP`, `ko` -> `ko-KR`, `ar` -> `ar-XA`). Reviewed built-in support covers
+over 60 languages including Ukrainian (`uk`), Croatian (`hr`), Chinese (`zh`),
+and English (`en`); `fi`, `sl`, `sv`, `sw`, and `th` are verified for
+`gemini-3.8-flash-tts` only (not `gemini-3.8-flash-lite-tts`). Run
+`lines-aloud-lesson voices --provider gemini --language CODE` to confirm support
+for your target language (or query Google's official prebuilt voice list with a
+local API key, or use Azure, OpenAI Realtime, `edge-tts`, or supplied audio for
+unsupported locales).
 Gemini supports a continuous recording with up to two prebuilt speakers. Use
 the CLI's `render` command; its shared app/CLI speech helpers construct the
 compatible request, speaker metadata and voice bindings. Do not handwrite
 provider HTTP payloads or add spoken `Speaker1:` prefixes. Keep draft text pure
 target-language speech. Send no pacing, delivery, emotion or style directions;
 leave those choices to the model and keep the explicit speaker-to-voice bindings.
-For the existing Croatian pairing use Orus for the male voice and Kore for the
-female voice, unless the learner chooses another supported voice. When connected,
-`context`'s `voiceDefaults.learner` and `voiceDefaults.partner` supply the
-profile defaults (`monologue` uses only `draft.voices.primary`).
+Without profile defaults, use `Orus` (male) and `Kore` (female) unless the learner
+chooses another supported voice (`voices.secondary` must differ from
+`voices.primary` in a dialogue). Keep valid Studio preset IDs (`Orus`, `Charon`,
+`Puck`, `Fenrir`, `Iapetus`, `Kore`, `Aoede`, `Leda`, `Zephyr`, `Callirrhoe`) in
+`draft.voices`; pass any other prebuilt Gemini voice from `voices --provider gemini`
+with `render --learner-voice` / `--partner-voice`. When connected, `context`'s
+`voiceDefaults.learner` and `voiceDefaults.partner` supply the profile defaults
+(`monologue` uses only `draft.voices.primary`).
 
 Google has separate access routes. Choose explicitly:
 

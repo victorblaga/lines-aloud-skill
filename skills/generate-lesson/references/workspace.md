@@ -81,24 +81,30 @@ Use unique stable sentence IDs. Paragraph IDs must be contiguous: once a new
 paragraph starts, do not return to an earlier one. Optional `paragraphs: [{ id,
 gist }]` (`<= 12` beats/rounds recommended, schema max `100`; `gist` `1..200`
 chars) carries concise `4–10` word learner-base-language summaries per beat
-(`p1..p5`) or Cups round (`r1..rN`); every `paragraphs[].id` must be unique and
-match at least one sentence's `paragraph` ID. In `conversation` (`A2–C2`), start
-a new beat only at a clean speaker-turn boundary so consecutive entries by one
-speaker stay in the same beat.
+(`p1..p5`) or Cups round (`r1..rN`), powering 3-pass Lag shadow beats
+(`Blind flow` relies on `gist`) and Keep beat recall; every `paragraphs[].id`
+must be unique and match at least one sentence's `paragraph` ID. In
+`conversation` (`A2–C2`), start a new beat only at a clean speaker-turn boundary
+so consecutive entries by one speaker stay in the same beat.
 
-Every dialogue row names one of the mapped speakers and uses that person's
-role, including their questions. Optional `speakers.learnerGrammarGender`
-accepts `"masculine"`, `"feminine"`, or `"neutral"` (use `"neutral"` when the
-learner prefers neutral agreement rather than coercing to masculine). For a
-monologue (`kind`/`method` equal to `"monologue"`), use only a primary voice,
-omit `speaker` and `turnRole` on every sentence, and either omit `speakers`
-completely or (when keeping `speakers` to carry `speakers.learnerGrammarGender`)
-replace `init`'s empty `"learner": ""` placeholder with a non-empty learner
-name and omit `partner` and `partnerGender` (`lessonDraftSchema` rejects empty
-`speakers.learner`).
+Every dialogue (`kind: "dialogue"`) requires distinct non-empty
+`speakers.learner` and `speakers.partner` names, both speakers represented in
+`sentences`, and distinct `voices.primary` (learner) and `voices.secondary`
+(partner). Every dialogue row names one of those mapped speakers and uses that
+person's fixed role (`"prompt"` for partner, `"response"` for learner),
+including their questions. Optional `speakers.learnerGrammarGender` accepts
+`"masculine"`, `"feminine"`, or `"neutral"` (use `"neutral"` when the learner
+prefers neutral agreement rather than coercing to masculine). For a monologue
+(`kind`/`method` equal to `"monologue"`), use only `draft.voices.primary`, omit
+`speaker` and `turnRole` on every sentence, and either omit `speakers`
+completely or keep `speakers` with a non-empty `speakers.learner` name
+(customizing `init --method monologue`'s default learner name when known) and
+optional `speakers.learnerGrammarGender` while omitting `partner` and
+`partnerGender` (`lessonDraftSchema` requires any present `speakers.learner` to
+be non-empty).
 
 When `method` is `"cups"` (mandatory for `A0`, `unknown`, and `A1` dialogues):
-- Every sentence requires integer `round >= 1` (`1`–`12` in schema; normally
+- Every sentence requires integer `round >= 1` (`1..12` in schema; normally
   `1..2` in `Short` and `1..3` in `Standard` at `A0–A1`) and a `cup` value from
   the exact `cupFunctions` enum: `statement`, `variation`, `yes_no_question`,
   `response`, `negative_contrast`, `open_question`, `bridge`, `extension` (plus
@@ -297,7 +303,8 @@ changing a bundle version or manifest by hand. Lessons omitting readings,
 
 Author `"hints": [{ "indices": [...] }, ...]` on every `lexicon` entry (`0..2`
 entries in schema; supply `1–2` when `tokens.length >= 2` and `[]` when
-`tokens.length <= 1`). Validation enforces:
+`tokens.length <= 1`; used for both `Produce & recall` cues and the `Key cues`
+pass of 3-pass Lag shadow). Validation enforces:
 
 - Each entry is strictly `{ "indices": [...] }` with non-empty, strictly
   ascending 0-based token indices (`0 <= i < words.length`).
@@ -306,8 +313,13 @@ entries in schema; supply `1–2` when `tokens.length >= 2` and `[]` when
 - A hint never splits a multi-character `groups` entry unless a single group
   covers the entire sentence.
 
-Run `validate DIR` before audio work. After `audio --file` or `render`, use
-`align` to generate `alignment-input.json`, `alignment.json` and timed
-`lesson.json`. Then `validate DIR --ready` and `pack DIR --output FILE.zip`.
-All authoritative export files are selected by the CLI; never add `.local`,
-source interviews, credentials or provider response files to the ZIP yourself.
+Run `validate DIR` before audio work. After `audio --file` or `render`, run
+`align` against the local CPU MMS-FA loopback service (`16 kHz` forced alignment
+with `48 kHz` zero-crossing snapping) using exact audio bytes and
+`draft.sentences[].text` to generate `alignment-input.json`, `alignment.json`,
+and timed `lesson.json` (keeping `draft.json` untimed). Inspect `report`
+(`warnings`, `lowConfidenceIds`, `matchedFraction`) and check beginning,
+middle, and end audio boundaries before running `validate DIR --ready` and
+`pack DIR --output FILE.zip`. All authoritative export files are selected by the
+CLI; never add `.local`, source interviews, credentials or provider response
+files to the ZIP yourself.
