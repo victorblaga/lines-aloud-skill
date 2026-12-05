@@ -14,8 +14,11 @@ so pass a new output path (or remove an existing file first). Key
 
 - `version` (`1`), `capturedAt`, `language` (including `romanization` config),
   `baseLanguage`, `baseLanguageByTarget?`
-- `learner` (`{ name, gender, grammarGender? }`), `partner` (`{ name? }`),
-  `voiceDefaults` (`{ learner, partner, source }`)
+- `learner` (`{ name, gender, grammarGender?, vocabPace? }`), `partner` (`{ name? }`),
+  `voiceDefaults` (`{ learner, partner, source }`), where `vocabPace` is
+  `"tight" | "balanced" | "rich"` (defaults to `"tight"` for distant,
+  non-cognate, or tonal languages such as Mandarin, Japanese, Korean, and
+  Arabic, and `"balanced"` otherwise)
 - `level`, `calibration`
 - `personalFacts`: up to `150` durable facts kept oldest-first (`<= 1000` chars
   each; inspect `limits.personalFacts`)
@@ -79,12 +82,12 @@ normal lesson contains more material:
 
 Use unique stable sentence IDs. Paragraph IDs must be contiguous: once a new
 paragraph starts, do not return to an earlier one. Optional `paragraphs: [{ id,
-gist }]` (`<= 12` beats/rounds recommended, schema max `100`; `gist` `1..200`
-chars) carries concise `4–10` word learner-base-language summaries per beat
-(`p1..p5`) or Cups round (`r1..rN`), powering 3-pass Lag shadow beats
+gist }]` (`<= 12` beats recommended, schema max `100`; `gist` `1..200` chars)
+carries concise `4–10` word learner-base-language summaries per beat (`p1..p5`,
+or `p1..p3` at `A0`, `A1`, and `Short`), powering 3-pass Lag shadow beats
 (`Blind flow` relies on `gist`) and Keep beat recall; every `paragraphs[].id`
 must be unique and match at least one sentence's `paragraph` ID. In
-`conversation` (`A2–C2`), start a new beat only at a clean speaker-turn boundary
+`conversation` (`A0–C2`), start a new beat only at a clean speaker-turn boundary
 so consecutive entries by one speaker stay in the same beat.
 
 Every dialogue (`kind: "dialogue"`) requires distinct non-empty
@@ -103,16 +106,14 @@ optional `speakers.learnerGrammarGender` while omitting `partner` and
 `partnerGender` (`lessonDraftSchema` requires any present `speakers.learner` to
 be non-empty).
 
-When `method` is `"cups"` (mandatory for `A0`, `unknown`, and `A1` dialogues):
-- Every sentence requires integer `round >= 1` (`1..12` in schema; normally
-  `1..2` in `Short` and `1..3` in `Standard` at `A0–A1`) and a `cup` value from
-  the exact `cupFunctions` enum: `statement`, `variation`, `yes_no_question`,
-  `response`, `negative_contrast`, `open_question`, `bridge`, `extension` (plus
-  optional `patternId` and `newVocab`).
-- Strict `1:1` speaker alternation is enforced (`s[i].speaker !== s[i - 1].speaker`,
-  `1` sentence per turn). Consecutive same-speaker turns are allowed only when
-  `method === "conversation"` (within `1–2` short sentences/turn at `A2`,
-  `1–3` at `B1`, and `1–4` at `B2–C2`).
+`method` defaults to `"conversation"` across `A0–C2` (or `"monologue"` when
+explicitly chosen or preserved from a 1-speaker `keep` source). Legacy `"cups"`
+workspaces remain readable for compatibility, while new lessons always use
+`"conversation"` or `"monologue"` with only the documented draft fields above.
+Consecutive same-speaker turns in `"conversation"` follow the level's discourse rhythm: `2–4` chained learner
+sentences after each ultra-short partner micro-nudge at `A0`, `1–2` short
+sentences/turn at `A1–A2`, `1–3` at `B1`, and `1–4` at `B2–C2` (`max 2` short
+sentences/turn in `Short` quick mode at `A1–C2`).
 
 The CLI does not write content or invent timings. Never put `start`, `end` or
 `matchConfidence` into the draft.
