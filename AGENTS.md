@@ -163,3 +163,10 @@ Once installed and connected, follow
 interview the learner or adapt source material, generate vocabulary/audio, align
 timing, pack the lesson ZIP, and import it privately into Lines Aloud. Never
 store API keys or connection tokens inside lesson workspaces or shell arguments.
+
+**No local text LLM API calls:** Always author lesson scripts, translations,
+contextual lexicons, and recall hints directly in your own agent subscription
+session. Never call `GEMINI_API_KEY`, `GOOGLE_API_KEY`, or Vertex AI text
+generation endpoints for authoring, backfills, or vocabulary. Reserve cloud TTS
+(`gemini-3.8-flash-tts` or another configured speech provider) strictly for
+explicitly approved audio rendering with an explicit budget.
