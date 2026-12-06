@@ -97,10 +97,13 @@ Sign into Lines Aloud in your browser, check the account and matching
 connection code, then approve. On a remote or headless machine use
 `--no-browser` and open the printed link yourself. Requested scopes:
 
-- `context:read` for selected-language level, vocabulary pace (`vocabPace`), up
-  to `150` recorded personal facts, recent trouble spots, islands (plus detailed
-  per-island history and vocabulary via `context --island ID`), lesson practice
-  and review status, and profile voice and grammar defaults.
+- `context:read` for selected-language level, vocabulary pace (`vocabPace`),
+  title display preference (`lessonTitleLanguage`: `auto | base | target`), up
+  to `150` recorded personal facts (shared account-wide across all target
+  languages), known `coreVocabulary` (`countingForm` entries from prior lessons),
+  recent trouble spots, islands (plus detailed per-island history and vocabulary
+  via `context --island ID`), lesson practice and review status, and profile
+  voice and grammar defaults.
 - `lessons:import` for adding complete private lessons (`0` app lesson credits).
 
 The CLI saves the token in protected config outside lesson workspaces, bound to
@@ -128,16 +131,18 @@ through recording and delivery.
 
 New dialogues use `method: "conversation"` across every CEFR level (`A0–C2`),
 or `"monologue"` when explicitly requested or preserved from a 1-speaker `keep`
-source (legacy `"cups"` workspaces remain readable for compatibility). Every
-level defaults to `Standard` length, with an opt-in `Short` quick mode (~12
-lines, `2–3` beats, max `2` sentences/turn) at `A1–C2`. `learner.vocabPace`
-(`"tight" | "balanced" | "rich"`) sets the new-target budget and contextual
-echo, defaulting to `"tight"` for distant, non-cognate, or tonal languages
-such as Mandarin, Japanese, Korean, and Arabic:
+source (legacy `"cups"` workspaces remain readable for compatibility). For a
+learner's first Studio sequence (no prior lessons yet), aim for a cohesive
+`5`-lesson opening pack unless the learner asks for one lesson. Every level defaults to
+`Standard` length, with an opt-in `Short` quick mode (~12 lines, `2–3` beats,
+max `2` sentences/turn) at `A1–C2`. `learner.vocabPace` (`"tight" | "balanced"
+| "rich"`) sets the new-target budget and contextual echo, defaulting to
+`"tight"` for distant, non-cognate, or tonal languages such as Mandarin,
+Japanese, Korean, and Arabic:
 
 | Level | Discourse tier | Standard (chunks · beats) | Short (`A1–C2` opt-in) | New targets (balanced / tight) | Per-chunk cap (words / Hanzi / Ja-Ko CJK) | Turn rhythm & style |
 | --- | --- | --- | --- | --- | --- | --- |
-| `A0` (`absolute_beginner`, `unknown`) | 80/20 Prompted Personal Snowball | `8–12` (def `10`, `2–3` beats) | N/A | `3–4` / `2–3` (`<= 16–20` unique content words) | `<= 6` / `<= 9` (+`2–3` proper names) / `<= 10` | `2–3` verbless partner micro-nudges; `2–4` chained 1st-person learner sents/nudge (`70–80%` lines); `4–5×` chaining, present tense, `1` contrast |
+| `A0` (`absolute_beginner`, `unknown`) | 80/20 Prompted Personal Snowball | `8–12` (def `10`, `2–3` beats) | N/A | `3–4` / `2–3` (max `2–4` new core tokens in early A0; `<= 16–20` unique content words) | `<= 6` / `<= 9` (+`2–3` proper names) / `<= 10` | `2–3` verbless partner micro-nudges; `2–4` chained 1st-person learner sents/nudge (`70–80%` lines); `5–7×` spiral repetition, deliberate spiral review episodes, present tense, `1` contrast |
 | `A1` | Anchored Short Exchange | `12–16` (def `14`, `3` beats) | `10–12` (def `12`, `2–3` beats) | `5–6` / `3–4` | `<= 8` / `<= 10` / `<= 13` | `1–2` short sents/turn in 1 coherent scene; `4×` (`4–5×` tight); present + immediate plans, zero idioms |
 | `A2` | Guided Everyday Conversation | `16–20` (def `18`, `3–4` beats) | `10–14` (def `12`, `2–3` beats) | `6–8` / `4–6` | `<= 10` / `<= 13` / `<= 16` | `1–2` sents/turn in 1 scene; past/present/near plans, plain connectors; `3–4×` (`4×` tight) |
 | `B1` | Connected Everyday Conversation | `20–24` (def `22`, `4–5` beats) | `10–14` (def `12`, `2–3` beats) | `8–11` / `6–8` | `<= 11` / `<= 15` / `<= 18` | `1–3` sents/turn (`max 2` short); learner `65–75%` words; anecdotes, reasons, practical hiccup; `2–3×` (`3–4×` tight) |

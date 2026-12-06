@@ -45,6 +45,11 @@ every `translation` must match its own single `text` entry 1:1 (never merge two
 target sentences into one translation or split one target clause across two
 sentence entries).
 
+Author dual titles on every new draft: `titleBase` (in the learner's base
+language) and `titleTarget` (in the target language), alongside `title`. Respect
+`lessonTitleLanguage` (`"auto" | "base" | "target"`) from context when choosing
+the primary `title` display.
+
 ### Spoken register
 
 Spoken register is an authoring conversation choice rather than a `draft.json`
@@ -69,9 +74,15 @@ When `context --island ID` is available during interview and drafting:
   `description`, `beatGists`, `stage`, and `remedialListen`/`lowRetentionListen`/
   `relearning` flags) across (1) people and roles, (2) setting and micro-context,
   (3) core tasks and problems, (4) register and tone, (5) key frames and grammar,
-  (6) frequent vocabulary to recombine, and (7) sequence or next realistic
-  situation. Propose one concrete uncovered scene tied to `personalFacts` and
-  invite confirmation or a pivot.
+  (6) frequent vocabulary to recombine (drawing on `coreVocabulary` `countingForm`
+  entries from `/api/agent/context` as well as `islandExtension.recombinationPool`),
+  and (7) sequence or next realistic situation. Propose one concrete uncovered
+  scene tied to `personalFacts` (which are shared account-wide across all target
+  languages) and invite confirmation or a pivot.
+- **First Studio interview target:** when planning a learner's initial pack (no
+  prior lessons yet), aim for a `5`-lesson opening sequence when building an
+  initial pack, including deliberate spiral review episodes at `A0`, unless the
+  learner explicitly asks for a single lesson.
 - **Level-scoped interview depth:** at `A0–A1`, keep interview questions focused
   on concrete personal anchors (setting, who is there, one everyday action, or
   one yes/no contrast) so the scene stays tight. At `A2–C2`, explore one single
@@ -159,13 +170,17 @@ compatibility, while new lessons always use `"conversation"` or `"monologue"`.
     ultra-short verbless micro-nudges (`1` sentence max, avoiding 2nd-person verb
     conjugations); the learner (`response`) delivers `2–4` chained first-person
     sentences after each nudge (`70–80%` of all lines).
-  - **Hard lexical ceiling & chaining:** `<= 16–20` unique non-proper content
-    words (`3–4` new targets balanced / `2–3` tight; cap unfamiliar
-    transliterated names at `2–3` in non-Latin scripts); tail-to-head lexical
-    chaining (`50–70%` overlap between adjacent sentences, `4–5×` core
-    recycling); `1` affirmative/negative contrast pair; present tense only; `1`
-    clause max; complete reusable replies (never bare *"Yes."* or *"No."*);
-    zero idioms, slang, fillers, `P5`, or `P7`.
+  - **Hard lexical ceiling & spiral repetition:** cap genuinely new core tokens
+    at `2–4` per early `A0` lesson (`2–3` tight / `3–4` balanced, `<= 16–20`
+    unique non-proper content words total; cap unfamiliar transliterated names at
+    `2–3` in non-Latin scripts). Target **`5–7×` exposures** per target word or
+    chunk across sentences in the lesson via tail-to-head lexical chaining
+    (`50–70%` overlap between adjacent sentences), recycle known
+    `coreVocabulary` (`countingForm` entries from prior lessons in
+    `/api/agent/context`), and plan deliberate spiral review episodes across
+    multi-lesson `A0` sequences. Include `1` affirmative/negative contrast pair;
+    present tense only; `1` clause max; complete reusable replies (never bare
+    *"Yes."* or *"No."*); zero idioms, slang, fillers, `P5`, or `P7`.
 - **`A1`, Anchored Short Exchange:**
   - `12–16` chunks (default `14`, `3` beats `p1..p3`; `Short`: `10–12` def `12`,
     `2–3` beats), `<= 8` words / `<= 10` Hanzi / `<= 13` Ja/Ko CJK chars, `5–6`
@@ -252,10 +267,12 @@ blog post, or essay), grounded strictly in recorded or supplied facts:
 
 - **`A0–A1` (Snowball Monologue, `2–3` beats `p1..p3`):**
   - `A0`: `8–12` chunks (default `10`), `<= 6` words / `<= 9` Hanzi (`+2–3`
-    proper names) / `<= 10` Ja/Ko CJK chars, `<= 16–20` unique non-proper
-    content words; present tense only, `1` clause max, tail-to-head lexical
-    chaining (`50–70%` overlap, `4–5×` core recycling), plus `1`
-    affirmative/negative contrast pair; zero idioms.
+    proper names) / `<= 10` Ja/Ko CJK chars, max `2–4` genuinely new core tokens
+    in early `A0` (`<= 16–20` unique non-proper content words total); present
+    tense only, `1` clause max, tail-to-head lexical chaining (`50–70%` overlap,
+    `5–7×` exposures per target word/chunk), `coreVocabulary` recycling and
+    deliberate spiral review episodes, plus `1` affirmative/negative contrast
+    pair; zero idioms.
   - `A1`: `12–16` chunks (default `14`; `Short` `10–12` def `12`), `<= 8` words /
     `<= 10` Hanzi / `<= 13` Ja/Ko CJK chars; present + immediate plans, `4×`
     recycling (`4–5×` tight), `1` clause max, zero idioms.

@@ -5,10 +5,14 @@ description: Create Lines Aloud lessons from an interview or source material usi
 
 # Generate a Lines Aloud lesson
 
-Use the agent's own language capability to interview, write and explain vocabulary.
-Use the Lines Aloud lesson CLI for deterministic validation, speech, acoustic
-alignment, packaging and app access. Do not start another agent or model CLI to
-write the lesson unless the user specifically asks for that tool.
+Use the agent's own language capability and subscription session to interview,
+write scripts and translations, and explain vocabulary and hints. Never call
+`GEMINI_API_KEY`, `GOOGLE_API_KEY`, or Vertex AI text generation endpoints for
+lesson authoring, translations, lexicons, or hints. Use the Lines Aloud lesson
+CLI for deterministic validation, speech rendering (cloud TTS only with explicit
+approval and budget), acoustic alignment, packaging and app access. Do not start
+another agent or model CLI to write the lesson unless the user specifically
+asks for that tool.
 
 ## Get ready
 
@@ -39,9 +43,11 @@ lessons. Pre-created tokens via `auth set --app URL --token-stdin` remain
 supported. Keep tokens outside lesson files, shell arguments, transcripts and
 ZIPs. Fetch `context --app URL --language CODE [--island ID] --output FILE` for
 the requested language (pass `--island ID` when targeting an existing island to
-include `islandExtension`). Use its level, `personalFacts` (up to `150`),
-`recentFriction`, `islands`, `lessons[]`, `learner.grammarGender`,
-`learner.vocabPace`, and `voiceDefaults`; see
+include `islandExtension`). Use its level, `personalFacts` (up to `150`, shared
+account-wide across all target languages), `coreVocabulary` (known
+`countingForm` vocabulary from prior lessons), `recentFriction`, `islands`,
+`lessons[]`, `learner.grammarGender`, `learner.vocabPace`,
+`lessonTitleLanguage` (`"auto" | "base" | "target"`), and `voiceDefaults`; see
 [workspace files](references/workspace.md) for the exact payload schema. Name
 the destination account briefly when starting a connected lesson. Do not
 require the learner to repeat their app address or profile when the saved
@@ -74,18 +80,23 @@ or an unreachable daemon needs setup, not a paid recording attempt.
 
 ## Gather and write
 
-Read the learner's level, `learner.vocabPace`, interests, `personalFacts`,
-`recentFriction`, `lessons[]` mastery/scheduling fields (`listenCount`,
+Read the learner's level, `learner.vocabPace`, `lessonTitleLanguage`, interests,
+`personalFacts` (account-wide across all target languages), `coreVocabulary`
+(known `countingForm` vocabulary from prior lessons), `recentFriction`,
+`lessons[]` mastery/scheduling fields (`listenCount`,
 `practiceCount`, `confidentlyClosed`, `recallDueAt`, `remedialListen`,
 `lowRetentionListen`, `relearning`, `unlocked`), and `islandExtension` (when
 `--island ID` is passed) when available. Follow the 7-dimension Island Radar in
 [authoring rules](references/authoring.md) to choose between a fresh scene (when
 prior lessons are `confidentlyClosed`) and weak or overdue (`recallDueAt`,
-`relearning`, `remedialListen`, `lowRetentionListen`) material. When extending
+`relearning`, `remedialListen`, `lowRetentionListen`) material. When running a
+learner's first Studio interview (no prior lessons yet), plan a `5`-lesson
+opening sequence when building an initial pack unless the learner asks for a single lesson. When extending
 an island, propose one concrete uncovered scene tied to `personalFacts` instead
 of asking vague meta questions. At `A0–A1`, keep interview questions focused on
 concrete personal anchors (setting, interlocutor, immediate actions or one
-yes/no preference); at `A2–C2`, take depth-first turns on that single scene
+yes/no preference) and weave in `coreVocabulary` through deliberate spiral
+review episodes; at `A2–C2`, take depth-first turns on that single scene
 (interlocutor and setting, snag or wrinkle, reaction and resolution). Whenever
 the learner shares a real-life moment, snag, or exact phrase they got stuck
 saying in their topic or replies, preserve their reported wording verbatim in
@@ -127,12 +138,17 @@ and prepared v2 bundle schema. Write `draft.json` with stable practice IDs:
   Arabic) default to `"tight"` (zooming into one narrow micro-moment, cutting
   throwaway one-off nouns and idioms, adding `+1×` extra contextual echo, and
   staying strictly within Mandarin `maxHanziChars`).
+- Author dual titles (`titleBase` in the learner's base language and
+  `titleTarget` in the target language) alongside `title`, choosing the primary
+  `title` display to match `lessonTitleLanguage` (`"auto" | "base" | "target"`).
 - Follow strict precedence: everyday spoken register and real facts > CEFR
   level control, `vocabPace`, breathability, `1:1` translation alignment, and
-  register > `P5` natural recombination from `islandExtension.recombinationPool`
-  (skip at `A0`; `2–3` at `A1`, `3–4` at `A2`, `4–6` at `B1`, `5–8` at `B2–C2`)
-  > `P7` light friction salting from `recentFriction` (skip at `A0`; `<= 1` at
-  `A1–A2`, `<= 1–2` at `B1–C2`, max 1 per 6 sentences; skip if forced).
+  register > `coreVocabulary` spiral recycling (especially heavy `5–7×`
+  exposure at `A0`) and `P5` natural recombination from
+  `islandExtension.recombinationPool` (skip `P5` at `A0`; `2–3` at `A1`, `3–4`
+  at `A2`, `4–6` at `B1`, `5–8` at `B2–C2`) > `P7` light friction salting from
+  `recentFriction` (skip at `A0`; `<= 1` at `A1–A2`, `<= 1–2` at `B1–C2`, max 1
+  per 6 sentences; skip if forced).
 - Populate `paragraphs: [{ id, gist }]` (`<= 12` beats, `4–10` word base-language
   summaries matching contiguous sentence `paragraph` IDs: `2–3` beats at
   `A0`/`A1`/`Short`, `3–4` at `A2`, `4–5` at `B1–C2`, started only at clean
@@ -151,7 +167,7 @@ Every level defaults to `Standard`. `Short` is an opt-in quick mode (~12 lines,
 
 | Level | Discourse tier | Standard (chunks · beats) | Short (opt-in `A1–C2`) | New targets (balanced / tight) | Per-chunk cap (words / Hanzi / Ja-Ko CJK) | Turn structure & recycling |
 | --- | --- | --- | --- | --- | --- | --- |
-| `A0` (`absolute_beginner`, `unknown`) | 80/20 Prompted Personal Snowball | `8–12` (def `10`, `2–3` beats `p1..p3`) | N/A | `3–4` / `2–3` (`<= 16–20` unique content words) | `<= 6` / `<= 9` (+`2–3` proper names) / `<= 10` | `2–3` ultra-short verbless partner micro-nudges (`1` sent max, no 2nd-person verb conjugations); learner `2–4` chained 1st-person sents/nudge (`70–80%` lines); tail-to-head chaining (`50–70%` overlap, `4–5×`) |
+| `A0` (`absolute_beginner`, `unknown`) | 80/20 Prompted Personal Snowball | `8–12` (def `10`, `2–3` beats `p1..p3`) | N/A | `3–4` / `2–3` (max `2–4` new core tokens in early A0; `<= 16–20` unique content words) | `<= 6` / `<= 9` (+`2–3` proper names) / `<= 10` | `2–3` ultra-short verbless partner micro-nudges (`1` sent max, no 2nd-person verb conjugations); learner `2–4` chained 1st-person sents/nudge (`70–80%` lines); `5–7×` spiral repetition, tail-to-head chaining (`50–70%` overlap), deliberate spiral review episodes |
 | `A1` | Anchored Short Exchange | `12–16` (def `14`, `3` beats) | `10–12` (def `12`, `2–3` beats) | `5–6` / `3–4` | `<= 8` / `<= 10` / `<= 13` | `1–2` short sents/turn (`max 2` in Short); single coherent scene; `4×` (`4–5×` tight) |
 | `A2` | Guided Everyday Conversation | `16–20` (def `18`, `3–4` beats) | `10–14` (def `12`, `2–3` beats) | `6–8` / `4–6` | `<= 10` / `<= 13` / `<= 16` | `1–2` sents/turn (`max 2` in Short); single scene; `3–4×` (`4×` tight) |
 | `B1` | Connected Everyday Conversation | `20–24` (def `22`, `4–5` beats) | `10–14` (def `12`, `2–3` beats) | `8–11` / `6–8` | `<= 11` / `<= 15` / `<= 18` | `1–3` sents/turn (`max 2` short); learner `65–75%` of words; `2–3×` (`3–4×` tight) |

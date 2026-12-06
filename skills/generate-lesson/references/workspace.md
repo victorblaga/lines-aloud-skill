@@ -14,14 +14,19 @@ so pass a new output path (or remove an existing file first). Key
 
 - `version` (`1`), `capturedAt`, `language` (including `romanization` config),
   `baseLanguage`, `baseLanguageByTarget?`
-- `learner` (`{ name, gender, grammarGender?, vocabPace? }`), `partner` (`{ name? }`),
-  `voiceDefaults` (`{ learner, partner, source }`), where `vocabPace` is
-  `"tight" | "balanced" | "rich"` (defaults to `"tight"` for distant,
-  non-cognate, or tonal languages such as Mandarin, Japanese, Korean, and
-  Arabic, and `"balanced"` otherwise)
-- `level`, `calibration`
-- `personalFacts`: up to `150` durable facts kept oldest-first (`<= 1000` chars
-  each; inspect `limits.personalFacts`)
+- `learner` (`{ name, gender, grammarGender?, vocabPace?, lessonTitleLanguage? }`),
+  `partner` (`{ name? }`), `voiceDefaults` (`{ learner, partner, source }`),
+  where `vocabPace` is `"tight" | "balanced" | "rich"` (defaults to `"tight"`
+  for distant, non-cognate, or tonal languages such as Mandarin, Japanese,
+  Korean, and Arabic, and `"balanced"` otherwise) and `lessonTitleLanguage` is
+  `"auto" | "base" | "target"`
+- `level`, `calibration` (when building a learner's first opening pack with no
+  prior lessons yet, plan a `5`-lesson sequence unless asked for one lesson)
+- `personalFacts`: up to `150` durable facts shared account-wide across all
+  target languages, kept oldest-first (`<= 1000` chars each; inspect
+  `limits.personalFacts`)
+- `coreVocabulary`: known vocabulary `countingForm` entries from prior lessons
+  exposed by `/api/agent/context` for deliberate spiral recycling across lessons
 - `recentFriction`: up to `3` active decayed trouble spots (`score >= 1.5`,
   14-day half-life, 30-day expiry) with `{ key, label, kind, meaning?, score,
   lastHardAt, lastSeenAt }`
@@ -43,6 +48,12 @@ so pass a new output path (or remove an existing file first). Key
 
 ## Workspace initialization and `draft.json`
 
+Author all lesson scripts, translations, `lexicon.json` entries, and recall
+`hints` directly in your agent subscription session. Never call `GEMINI_API_KEY`,
+`GOOGLE_API_KEY`, or Vertex AI text generation endpoints during local workspace
+authoring; reserve cloud TTS (`gemini-3.8-flash-tts`) strictly for explicitly
+approved audio rendering.
+
 Run `init` first. Keep the generated `workspace.json` version, bundle ID and
 creation time. Its language, level and method must agree with the draft. Use
 full language names for a readable import preview (`--language-name Croatian
@@ -50,12 +61,14 @@ full language names for a readable import preview (`--language-name Croatian
 IDs to this file.
 
 `draft.json` is an untimed lesson. Here is a small conversation showing the
-required structure and optional `paragraphs` / `learnerGrammarGender` fields; a
-normal lesson contains more material:
+required structure and optional `titleBase` / `titleTarget`, `paragraphs`, and
+`learnerGrammarGender` fields; a normal lesson contains more material:
 
 ```json
 {
   "title": "Kava nakon posla",
+  "titleBase": "Coffee after work",
+  "titleTarget": "Kava nakon posla",
   "description": "Arranging a coffee with a friend.",
   "kind": "dialogue",
   "method": "conversation",
@@ -80,7 +93,10 @@ normal lesson contains more material:
 }
 ```
 
-Use unique stable sentence IDs. Paragraph IDs must be contiguous: once a new
+Use unique stable sentence IDs. Supply dual titles via `titleBase` (in the
+learner's base language) and `titleTarget` (in the target language) alongside
+`title` (matching `lessonTitleLanguage`: `"auto" | "base" | "target"`). Paragraph
+IDs must be contiguous: once a new
 paragraph starts, do not return to an earlier one. Optional `paragraphs: [{ id,
 gist }]` (`<= 12` beats recommended, schema max `100`; `gist` `1..200` chars)
 carries concise `4–10` word learner-base-language summaries per beat (`p1..p5`,
