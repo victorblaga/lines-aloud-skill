@@ -44,8 +44,8 @@ supported. Keep tokens outside lesson files, shell arguments, transcripts and
 ZIPs. Fetch `context --app URL --language CODE [--island ID] --output FILE` for
 the requested language (pass `--island ID` when targeting an existing island to
 include `islandExtension`). Use its level, `personalFacts` (up to `150`, shared
-account-wide across all target languages), `coreVocabulary` (known
-`countingForm` vocabulary from prior lessons), `recentFriction`, `islands`,
+account-wide across all target languages), `coreVocabulary` and
+`studiedVocabulary` (`form` entries with `lessonCount`), `recentFriction`, `islands`,
 `lessons[]`, `learner.grammarGender`, `learner.vocabPace`,
 `lessonTitleLanguage` (`"auto" | "base" | "target"`), and `voiceDefaults`; see
 [workspace files](references/workspace.md) for the exact payload schema. Name
@@ -82,7 +82,7 @@ or an unreachable daemon needs setup, not a paid recording attempt.
 
 Read the learner's level, `learner.vocabPace`, `lessonTitleLanguage`, interests,
 `personalFacts` (account-wide across all target languages), `coreVocabulary`
-(known `countingForm` vocabulary from prior lessons), `recentFriction`,
+and `studiedVocabulary` (`form` entries with `lessonCount`), `recentFriction`,
 `lessons[]` mastery/scheduling fields (`listenCount`,
 `practiceCount`, `confidentlyClosed`, `recallDueAt`, `remedialListen`,
 `lowRetentionListen`, `relearning`, `unlocked`), and `islandExtension` (when
@@ -91,7 +91,9 @@ Read the learner's level, `learner.vocabPace`, `lessonTitleLanguage`, interests,
 prior lessons are `confidentlyClosed`) and weak or overdue (`recallDueAt`,
 `relearning`, `remedialListen`, `lowRetentionListen`) material. When running a
 learner's first Studio interview (no prior lessons yet), plan a `5`-lesson
-opening sequence when building an initial pack unless the learner asks for a single lesson. When extending
+opening sequence when building an initial pack unless the learner asks for a single lesson. In any pack of
+`4` or more at `A1–C2`, plan the last lesson as a consolidation scene unless
+the learner chooses otherwise. When extending
 an island, propose one concrete uncovered scene tied to `personalFacts` instead
 of asking vague meta questions. At `A0–A1`, keep interview questions focused on
 concrete personal anchors (setting, interlocutor, immediate actions or one
@@ -119,8 +121,8 @@ for readings, word boundaries and constituent meanings.
 
 Read [authoring rules](references/authoring.md) before drafting or annotating
 vocabulary (covering the unified `A0–C2` `conversation` discourse ladder,
-`vocabPace`, level-aware monologues, `P5` recombination, `P7` friction salting,
-`learner.grammarGender`, and lexicon/hint rules) and
+`vocabPace`, level-aware monologues, reuse at `A2–C2`, `learner.grammarGender`,
+and lexicon/hint rules) and
 [workspace files](references/workspace.md) for the `draft.json`, `lexicon.json`,
 and prepared v2 bundle schema. Write `draft.json` with stable practice IDs:
 
@@ -136,27 +138,26 @@ and prepared v2 bundle schema. Write `draft.json` with stable practice IDs:
 - Keep spoken register (`auto`, `casual`, `neutral`, `formal`) as an authoring
   conversation choice shaping phrasing and pronouns, not a `draft.json` field or
   `--register` CLI flag.
-- Respect `learner.vocabPace` (`"tight" | "balanced" | "rich"`): distant,
-  non-cognate, or tonal languages (such as Mandarin, Japanese, Korean, and
-  Arabic) default to `"tight"` (zooming into one narrow micro-moment, cutting
-  throwaway one-off nouns and idioms, adding `+1×` extra contextual echo, and
-  staying strictly within Mandarin `maxHanziChars`).
+- Respect `learner.vocabPace` (`"tight" | "balanced" | "rich"`): the default is
+  `"tight"` when the pair crosses language families or the target adds a tonal
+  system or non-European script the base language does not share. Pace changes
+  only the new-item budget, never the sentence count, line cap, or naturalness
+  of the scene.
 - Author dual titles (`titleBase` in the learner's base language and
   `titleTarget` in the target language) alongside `title`, choosing the primary
   `title` display to match `lessonTitleLanguage` (`"auto" | "base" | "target"`).
 - Follow strict precedence: everyday spoken register and real facts > CEFR
-  level control, `vocabPace`, breathability, `1:1` translation alignment, and
-  register > the `A0` known-word budget (`studiedVocabulary`, at most `3` new
-  words per lesson including personal ones, each `3×`) and the `A1` known-word
-  budget (`4–6` new words, each `2×+`), `coreVocabulary` recycling at `A2+`, and `P5` natural recombination from
-  `islandExtension.recombinationPool` (skip `P5` at `A0`; `2–3` at `A1`, `3–4`
-  at `A2`, `4–6` at `B1`, `5–8` at `B2–C2`) > `P7` light friction salting from
-  `recentFriction` (skip at `A0`; `<= 1` at `A1–A2`, `<= 1–2` at `B1–C2`, max 1
-  per 6 sentences; skip if forced).
+  level control, `vocabPace`, per-line breathability, `1:1` translation
+  alignment, and register > the `A0` known-word budget (`studiedVocabulary`, at
+  most `3` new words per lesson including personal ones, each `3×`) and the `A1`
+  known-word budget (`4–6` new words, each `2×+`) > the `A2–C2` reuse rule:
+  reuse at least `3` (`A2`), `4` (`B1`) or `5` (`B2–C2`) items where they fit
+  from `recentFriction`, then `islandExtension.recombinationPool`, then
+  `coreVocabulary` items with low `lessonCount`; skip anything forced.
 - Populate `paragraphs: [{ id, gist }]` (`<= 12` beats, `4–10` word base-language
-  summaries matching contiguous sentence `paragraph` IDs: `2–3` beats at
-  `A0`/`A1`/`Short`, `3–4` at `A2`, `4–5` at `B1–C2`, started only at clean
-  speaker-turn boundaries in conversations). Turn-aligned beats, gists, and
+  summaries matching contiguous sentence `paragraph` IDs: `2–3` beats in
+  `Short`, `3` at `A0`/`A1`, `3–4` at `A2`, `4–5` at `B1–B2`, `5` at `C1–C2`,
+  started only at clean speaker-turn boundaries in conversations). Turn-aligned beats, gists, and
   `hints` directly power Lines Aloud's 3-pass Lag shadow (`Read along` ->
   `Key cues` -> `Pure ear` in Shadow 1; `Key cues` -> two `Blind flow` passes
   from the beat gist in Shadow 2) and Keep beat recall. See
@@ -167,17 +168,42 @@ and prepared v2 bundle schema. Write `draft.json` with stable practice IDs:
 
 Every level defaults to `Standard`. `Short` is an opt-in quick mode (~12 lines,
 `2–3` beats, max `2` sentences/turn) available at `A1–C2` and not needed at
-`A0`. All new dialogues use `method: "conversation"`.
+`A0`. Lessons above `A1` stay short enough to recall in one sitting; higher
+levels grow through turn length and richer conversational moves, not more lines.
+All new dialogues use `method: "conversation"`.
 
-| Level | Discourse tier | Standard (chunks · beats) | Short (opt-in `A1–C2`) | New targets (balanced / tight) | Per-chunk cap (words / Hanzi / Japanese chars; Korean in words) | Turn structure & recycling |
+| Level | Discourse tier | Standard (sentences · beats) | Short (opt-in `A1–C2`) | New items in Standard (balanced / tight / rich) | Per-line cap | Turn structure & recycling |
 | --- | --- | --- | --- | --- | --- | --- |
 | `A0` (`absolute_beginner`, `unknown`) | Core 100 Style Personal Micro-Dialogue | `8–10` (def `9`, `3` beats) | N/A | `2–3` (max `3` per lesson, personal words included; built from `studiedVocabulary`) | `<= 6` / `<= 8` / `<= 10` | partner speaks exactly `3` short lines from known words; learner answers `1–2` lines each; every new word `3×`, about `10–15` different words; first lesson = first meeting with starter words + at most `1` personal word |
-| `A1` | Anchored Short Exchange | `10–13` (def `12`, `3` beats) | `8–10` (def `10`, `2–3` beats) | `4–6` / `3–4` (personal words included; built from `studiedVocabulary`) | stage caps: early `<= 6–7` / `<= 9` / `<= 12`, rising to late `<= 8–10` / `<= 14` / `<= 19` | turns mostly alternate; single coherent scene; each new word `2×+`; stage grammar ramp (present → simple past → plans and comparisons) |
-| `A2` | Guided Everyday Conversation | `16–20` (def `18`, `3–4` beats) | `10–14` (def `12`, `2–3` beats) | `6–8` / `4–6` | `<= 10` / `<= 15` / `<= 19` | `1–2` sents/turn (`max 2` in Short); single scene; each new item `2×+`, `3–4` most useful `3×` (each `3×` tight) |
-| `B1` | Connected Everyday Conversation | `20–24` (def `22`, `4–5` beats) | `10–14` (def `12`, `2–3` beats) | `7–10` / `6–8` | `<= 11` / `<= 17` / `<= 21` | `1–3` sents/turn (`max 2` short); learner `60–70%` of words; `2–3×` (`3–4×` tight) |
-| `B2` | Natural Everyday Nuance | `22–26` (def `24`, `4–5` beats) | `10–14` (def `12`, `2–3` beats) | `9–12` / `7–9` | `<= 12` / `<= 20` / `<= 23` | `1–4` sents/turn (`max 2` short); learner `60–70%` of words; `2–3×` (`3×` tight) |
-| `C1` | Colloquial Precision & Sparring Partner | `24–28` (def `26`, `5` beats) | `10–14` (def `12`, `2–3` beats) | `9–12` / `7–9` | `<= 14` / `<= 23` / `<= 26` | `1–4` sents/turn (`max 2` short); lively opinionated sparring partner; `2×` echo |
-| `C2` | Colloquial Precision & Sparring Partner | `24–28` (def `26`, `5` beats) | `10–14` (def `12`, `2–3` beats) | `9–12` / `7–9` | `<= 15` / `<= 25` / `<= 28` | `1–4` sents/turn (`max 2` short); lively opinionated sparring partner; `1–2×` organic echo |
+| `A1` | Anchored Short Exchange | `10–13` (def `12`, `3` beats) | `8–10` (def `10`, `2–3` beats) | `4–6` / `3–4` / `4–6` (personal words included; built from `studiedVocabulary`) | stage caps: early `<= 6–7` / `<= 9` / `<= 12`, rising to late `<= 8–10` / `<= 14` / `<= 19` | turns mostly alternate in 1 coherent scene; each new word `2×+`; stage grammar ramp (present → simple past → plans and comparisons), zero idioms |
+| `A2` | Guided Everyday Conversation | `12–16` (def `14`, `3–4` beats) | `10–13` (def `12`, `2–3` beats; new `4–6` / `3–4` / `5–7`) | `5–7` / `4–6` / `6–8` | typology caps below | `1–2` sents/turn in 1 scene; what happened, simple plans, reasons or preferences; each new item `2×+` |
+| `B1` | Connected Everyday Conversation | `14–18` (def `16`, `4–5` beats) | `10–13` (def `12`, `2–3` beats; new `5–7` / `4–5` / `6–8`) | `6–9` / `5–7` / `8–11` | typology caps below | `1–3` sents/turn (`max 2` short); a practical hiccup, short past experience, brief opinion with a reason; each new item `2×+` |
+| `B2` | Natural Everyday Nuance | `16–20` (def `18`, `4–5` beats) | `10–14` (def `12`, `2–3` beats; new `5–8` / `4–6` / `6–9`) | `7–10` / `6–8` / `9–12` | typology caps below | `1–4` sents/turn (`max 2` short); positions, hedging, negotiation, misunderstandings, trade-offs; new expression chunks `2×`, a single word may appear `1×` |
+| `C1` | Colloquial Precision & Sparring Partner | `16–20` (def `18`, `5` beats) | `10–14` (def `12`, `2–3` beats; new `5–8` / `4–6` / `6–9`) | `7–10` / `6–8` / `9–12` | typology caps below | `1–4` sents/turn (`max 2` short); socially delicate moves, softening, anecdote timing; new items `1–2×` |
+| `C2` | Colloquial Precision & Sparring Partner | `16–20` (def `18`, `5` beats) | `10–14` (def `12`, `2–3` beats; new `5–8` / `4–6` / `6–9`) | `6–9` / `6–8` / `9–12` | typology caps below | `1–4` sents/turn (`max 2` short); banter, irony, persuasion, quoting people, self-corrections; new items `1–2×` |
+
+`A2–C2` per-line caps by typology (`A2/B1/B2/C1/C2`; aim for most lines around
+three quarters of the cap and rewrite any line more than `30%` over):
+
+- Romance and Germanic (English, German, Spanish, Italian, Portuguese, Romanian,
+  Dutch, Scandinavian languages): `10/11/12/14/15` words.
+- Slavic and Greek (Croatian, Russian, Czech, Polish, Ukrainian, other Slavic
+  and Baltic languages, Greek, Albanian): `9/10/11/12/13` words.
+- Agglutinative and clitic-fused (Turkish, Finnish, Hungarian, Korean, Arabic,
+  Estonian, Basque, Hebrew, Swahili): `8/9/10/11/12` space-separated tokens.
+- Analytic (French, Hindi, Tagalog, Vietnamese, Indonesian/Malay, Persian,
+  Urdu): `11/12/13/15/16` space-separated tokens.
+- Unspaced (Thai, Lao, Burmese): `11/12/13/15/16` word segments.
+- Hanzi (Mandarin, Cantonese): `15/17/20/23/25` Hanzi.
+- Kana and kanji (Japanese): `20/22/24/26/28` characters.
+
+At `A2–C2`, reuse at least `3` (`A2`), `4` (`B1`) or `5` (`B2–C2`) items from
+the learner context where they fit, taking friction items first, then
+target-island items, then still-shaky known items; skip poor fits. In a pack of
+`4` or more at `A1–C2`, the last lesson is a consolidation scene (at most `2`
+new items) unless the learner chooses otherwise. At every level, follow the
+recorded variety and keep one form of address per speaker all lesson; at
+`A2–C2`, follow the language's per-level milestones and spoken markers.
 
 Present the draft for content review before spending money on its recording.
 Honor review already given for an existing draft: resume from its approved text

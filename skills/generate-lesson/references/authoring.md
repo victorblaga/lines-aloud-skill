@@ -28,15 +28,17 @@ level:
   add fluent reasons, conditions, clarification, pushback, and nuanced reactions
   rather than rarer or more literary vocabulary.
 
-Keep practice chunks breathable within the target level's per-chunk cap (`<= 6`
-words / `<= 8` Mandarin Hanzi / `<= 10` Japanese chars at `A0`, scaling up to
-`<= 15` words / `<= 25` Hanzi / `<= 28` Japanese chars at `C2`). Korean is
-capped in words like other spaced languages.
+Keep practice sentences within the target level's per-line cap. `A0` and `A1`
+keep their staged caps below. At `A2–C2`, use the typology caps in the ladder:
+aim for most lines around three quarters of the cap and rewrite any line more
+than `30%` over.
 
-At `A0–A1`, keep one speech level and one form of address per speaker through
-the lesson, matching the learner's known lines (never switch between informal
-and formal "you"). Japanese defaults to polite です/ます forms and Korean to
-해요체 unless the learner asked for another register.
+At every level, follow the selected language's recorded variety and keep one
+speech level and one form of address per speaker through the lesson (never
+switch between informal and formal "you" for the same speaker). Japanese uses
+polite です/ます with strangers and staff, with plain form only between friends
+or equals stated in the scene; Korean defaults to 해요체 unless the scene
+establishes another style.
 Short natural questions and reactions can be shorter. Split long explanations
 at natural sentence boundaries. Prefer ordinary spoken words, finite spoken
 clauses, and everyday conversational phrasing over literary participles,
@@ -72,7 +74,7 @@ explicit preference in phrasing and pronouns:
   doctors, or strangers (formal address pronouns and titles, courteous requests,
   and clear phrasing without stiff legalese).
 
-### Interview, Island Radar, `vocabPace`, `P5`, and `P7`
+### Interview, Island Radar, `vocabPace`, and reuse
 
 When `context --island ID` is available during interview and drafting:
 
@@ -80,8 +82,8 @@ When `context --island ID` is available during interview and drafting:
   `description`, `beatGists`, `stage`, and `remedialListen`/`lowRetentionListen`/
   `relearning` flags) across (1) people and roles, (2) setting and micro-context,
   (3) core tasks and problems, (4) register and tone, (5) key frames and grammar,
-  (6) frequent vocabulary to recombine (drawing on `coreVocabulary` `countingForm`
-  entries from `/api/agent/context` as well as `islandExtension.recombinationPool`),
+  (6) frequent vocabulary to recombine (drawing on `coreVocabulary` and
+  `studiedVocabulary` entries as well as `islandExtension.recombinationPool`),
   and (7) sequence or next realistic situation. Propose one concrete uncovered
   scene tied to `personalFacts` (which are shared account-wide across all target
   languages) and invite confirmation or a pivot.
@@ -97,30 +99,19 @@ When `context --island ID` is available during interview and drafting:
   verbatim in lesson notes any real-life moment, snag, or exact phrase the
   learner got stuck saying so you can weave it into complication or trade-off
   beats.
-- **`vocabPace` (`"tight" | "balanced" | "rich"` from `context`):** distant,
-  non-cognate, or tonal languages (such as Mandarin, Japanese, Korean, and
-  Arabic) default to `"tight"`: zoom into one narrow micro-moment, cut throwaway
-  one-off nouns and idioms, add `+1×` extra contextual echo (using the tight
-  recycling targets below), and stay strictly within `maxHanziChars` for
-  Mandarin. `"balanced"` uses the standard target-vocab budget; `"rich"` expands
-  target-vocab density slightly at `A2+` (`A2` `7–9`, `B1` `9–13`, `B2–C2` `11–14`
-  in `Standard` mode) while keeping per-chunk caps and natural spoken register
-  intact.
+- **`vocabPace` (`"tight" | "balanced" | "rich"` from `context`):** the default
+  is `"tight"` when the pair crosses language families or the target adds a
+  tonal system or non-European script the base language does not share. Pace
+  changes only the new-item budget in the level entries below; it does not
+  change sentence count, line caps, or how natural the scene should be.
 - **Authoring precedence (strict order):**
   1. Natural spoken register ("Say It Tomorrow") and authentic learner facts.
-  2. CEFR level control, `vocabPace`, per-chunk breathability, `1:1` translation
+  2. CEFR level control, `vocabPace`, per-line breathability, `1:1` translation
      alignment, island progression, and requested register.
-  3. **`P5` island recombination:** skip `P5` completely at `A0` so the
-     lesson stays within its 3-new-word budget (`0` items). From `A1` upward, when
-     `islandExtension.recombinationPool` is present, weave familiar items
-     naturally into fresh sentence slots and shifted grammatical frames (never
-     verbatim line copies or forced reuse): `2–3` items at `A1`, `3–4` at `A2`,
-     `4–6` at `B1`, and `5–8` at `B2–C2` (scaling down in `Short` mode).
-  4. **`P7` light friction salting:** skip `P7` completely at `A0` so the
-     lesson stays within its 3-new-word budget (`0` weaves). When `recentFriction` items are present at
-     higher levels, salt at most `<= 1` weave at `A1–A2` and `<= 1–2` weaves at
-     `B1–C2`, always at most roughly `1` weave per `6` sentences. **Mandatory
-     skip-if-forced rule:** zero weaves always beats one unnatural sentence.
+  3. At `A0–A1`, the known-word budget governs recycling; there is no separate
+     island or friction reuse target.
+  4. At `A2–C2`, follow the reuse-pool rule in the ladder below. Skip anything
+     forced; zero reuse always beats one unnatural sentence.
 
 ## Readings and word boundaries
 
@@ -175,6 +166,37 @@ two speakers (`Standard` is the default at every level; `Short` is an opt-in
 ~12-line, `2–3` beat, max `2` short sentences/turn quick mode available at
 `A1–C2`, not needed at `A0`). Legacy `"cups"` workspaces stay readable for
 compatibility, while new lessons always use `"conversation"` or `"monologue"`.
+Lessons above `A1` stay short enough to recall in one sitting; higher levels
+grow through turn length and richer conversational moves, not more lines.
+
+At `A2–C2`, follow the language's variety, address and level profile: use `2–3`
+level-appropriate grammar or usage milestones where natural, keep later forms
+out, use `3–5` natural target-language spoken markers, and avoid the language's known
+spoken-form mistakes. Choose `1–2` conversational moves that fit the scene, not
+the whole menu. `New items` means words plus lexical expressions, personal
+words included.
+
+Build the reuse pool from learner context in this order: `recentFriction`, then
+the target island's `islandExtension.recombinationPool`, then still-shaky
+`coreVocabulary` items with low `lessonCount`. Reuse at least `3` items at `A2`, `4`
+at `B1`, or `5` at `B2–C2` where they fit, in fresh sentences rather than copied
+lines. When planning a pack of `4` or more lessons at `A1–C2`, make the last
+lesson a consolidation scene that recycles known material and adds at most `2`
+new words or expressions unless the learner chooses otherwise.
+
+`A2–C2` per-line caps by typology (`A2/B1/B2/C1/C2`):
+
+- Romance and Germanic (English, German, Spanish, Italian, Portuguese, Romanian,
+  Dutch, Scandinavian languages): `10/11/12/14/15` words.
+- Slavic and Greek (Croatian, Russian, Czech, Polish, Ukrainian, other Slavic
+  and Baltic languages, Greek, Albanian): `9/10/11/12/13` words.
+- Agglutinative and clitic-fused (Turkish, Finnish, Hungarian, Korean, Arabic,
+  Estonian, Basque, Hebrew, Swahili): `8/9/10/11/12` space-separated tokens.
+- Analytic (French, Hindi, Tagalog, Vietnamese, Indonesian/Malay, Persian,
+  Urdu): `11/12/13/15/16` space-separated tokens.
+- Unspaced (Thai, Lao, Burmese): `11/12/13/15/16` word segments.
+- Hanzi (Mandarin, Cantonese): `15/17/20/23/25` Hanzi.
+- Kana and kanji (Japanese): `20/22/24/26/28` characters.
 
 - **`A0` (`absolute_beginner`, `unknown`), Core 100 Style Personal Micro-Dialogue:**
   Personalized `A0` lessons follow the app's Core 100 Words teaching lessons:
@@ -200,8 +222,7 @@ compatibility, while new lessons always use `"conversation"` or `"monologue"`.
   - Keep the whole lesson to about `10–15` different words, reusing the same
     few words line after line; never repeat a line word for word. Present tense
     only, `1` clause max, `1` affirmative/negative contrast, complete short
-    replies (never a bare *"Yes."* or *"No."*); zero idioms, slang, fillers,
-    `P5`, or `P7`.
+    replies (never a bare *"Yes."* or *"No."*); zero idioms, slang or fillers.
   - **Very first lesson** (`studiedVocabulary` empty and no earlier lesson in
     the pack): make it a first meeting like Core 100 lesson `1` (hello, the
     learner's name, how are you, a yes/no or *not* contrast, thank you) using
@@ -239,64 +260,60 @@ compatibility, while new lessons always use `"conversation"` or `"monologue"`.
       Korean, Turkish, Finnish, Hungarian and Arabic `5/6/7` words, Mandarin
       `9/11/14` Hanzi, Japanese `12/15/19` chars.
 - **`A2`, Guided Everyday Conversation:**
-  - `16–20` chunks (default `18`, `3–4` beats `p1..p4`; `Short`: `10–14` def
-    `12`, `2–3` beats), `<= 10` words / `<= 15` Hanzi / `<= 19` Japanese chars,
-    `6–8` new targets balanced (`4–6` tight).
-  - `1–2` short sentences/turn (`max 2` in `Short`) inside a single scene;
-    past, present, and near plans; basic spoken connectors (*because*, *when*,
-    *but*, *usually*); no rare idioms or heavy slang; use each new item at least
-    twice and the `3–4` most useful `3×` (each `3×` when tight). Build on
-    `studiedVocabulary` where it exists.
+  - `12–16` sentences (default `14`, `3–4` beats; `Short`: `10–13` def `12`,
+    `2–3` beats). New items: `5–7` balanced, `4–6` tight, `6–8` rich; in
+    `Short`: `4–6` balanced, `3–4` tight, `5–7` rich.
+  - `1–2` sentences/turn (`max 2` in `Short`) inside a single scene. Routine
+    exchanges: what happened, simple plans, reasons or preferences, accepting
+    or declining, asking back. About a third of new items are chunks, and each
+    new item appears at least twice. Build on `studiedVocabulary` where it
+    exists.
 - **`B1`, Connected Everyday Conversation:**
-  - `20–24` chunks (default `22`, `4–5` beats `p1..p5`; `Short`: `10–14` def
-    `12`, `2–3` beats, `max 2` short sents/turn), `<= 11` words / `<= 17` Hanzi
-    / `<= 21` Japanese chars, `7–10` new targets balanced (`6–8` tight).
-  - `1–3` consecutive sentences/turn (`max 2` short in `Short`), learner carries
-    `60–70%` of words; everyday narration, past anecdotes, reasons, practical
-    requests, and a practical hiccup; `2–3×` echo (`3–4×` tight).
-  - Beats `p1..p5`: `p1` natural opener into the immediate scene -> `p2`
-    concrete background update -> `p3` practical back-and-forth with a hiccup
-    and clarification -> `p4` comparing options or explaining a reason -> `p5`
-    next steps or natural closing.
+  - `14–18` sentences (default `16`, `4–5` beats; `Short`: `10–13` def `12`,
+    `2–3` beats). New items: `6–9` balanced, `5–7` tight, `8–11` rich; in
+    `Short`: `5–7` balanced, `4–5` tight, `6–8` rich.
+  - `1–3` consecutive sentences/turn (`max 2` in `Short`); let the learner
+    finish a connected idea before the partner speaks. Coping with a practical
+    hiccup, telling a short past experience with background, and giving a brief
+    opinion with a reason. About half of new items are chunks, and each new
+    item appears at least twice.
 - **`B2`, Natural Everyday Nuance:**
-  - `22–26` chunks (default `24`, `4–5` beats `p1..p5`; `Short`: `10–14` def
-    `12`, `2–3` beats, `max 2` short sents/turn), `<= 12` words / `<= 20` Hanzi
-    / `<= 23` Japanese chars, `9–12` new targets balanced (`7–9` tight).
-  - `1–4` consecutive sentences/turn (`max 2` short in `Short`), learner carries
-    `60–70%` of words; hedging (*actually*, *honestly*, *it depends*), polite
-    pushback, real-time repairs, weighing trade-offs, and hypotheticals in
-    relaxed speech; `2–3×` echo (`3×` tight).
-  - Beats `p1..p5`: `p1` natural opener into context -> `p2` concrete framing ->
-    `p3` substantive exchange and clarification -> `p4` real-life complication,
-    pushback, or trade-off -> `p5` concrete mutual plan or natural sign-off.
-- **`C1` & `C2`, Colloquial Precision & Sparring Partner:**
-  - `24–28` chunks (default `26`, `5` beats `p1..p5`; `Short`: `10–14` def `12`,
-    `2–3` beats, `max 2` short sents/turn), `9–12` new targets balanced (`7–9`
-    tight), `1–4` consecutive sentences/turn (`max 2` short in `Short`).
-  - Per-chunk cap: `C1` `<= 14` words / `<= 23` Hanzi / `<= 26` Japanese
-    chars; `C2` `<= 15` words / `<= 25` Hanzi / `<= 28` Japanese chars.
-  - **Lively, opinionated sparring partner:** the partner questions assumptions,
-    teases lightly, or plays devil's advocate (never passive Q&A).
-  - **`C1`:** diplomatic pushback, counterfactuals, colloquial collocations,
-    `2×` echo.
-  - **`C2`:** implicit subtext, dry irony or understatement, mid-scene register
-    pivots, rapid self-corrections, organic `1–2×` echo.
-  - Beats `p1..p5`: `p1` in-the-moment opening -> `p2` compact story or shared
-    context -> `p3` sharp back-and-forth trading perspectives -> `p4` subtle
-    snag, sparring pushback, or social/practical stakes -> `p5` unforced
-    resolution or shared joke and colloquial sign-off.
+  - `16–20` sentences (default `18`, `4–5` beats; `Short`: `10–14` def `12`,
+    `2–3` beats). New items: `7–10` balanced, `6–8` tight, `9–12` rich; in
+    `Short`: `5–8` balanced, `4–6` tight, `6–9` rich.
+  - `1–4` consecutive sentences/turn (`max 2` in `Short`). Taking and defending
+    a position, hedging, negotiating, clearing up a misunderstanding, and
+    weighing trade-offs. About two thirds of new items are chunks; use each
+    chunk at least twice, while a single word may appear once.
+- **`C1`, Colloquial Precision & Sparring Partner:**
+  - `16–20` sentences (default `18`, `5` beats; `Short`: `10–14` def `12`,
+    `2–3` beats). New items: `7–10` balanced, `6–8` tight, `9–12` rich; in
+    `Short`: `5–8` balanced, `4–6` tight, `6–9` rich.
+  - `1–4` consecutive sentences/turn (`max 2` in `Short`). Socially delicate
+    situations, implying and softening, and telling an anecdote with timing;
+    the partner has their own agenda and reads between the lines. Three
+    quarters or more of new items are chunks, used once or twice.
+- **`C2`, Colloquial Precision & Sparring Partner:**
+  - `16–20` sentences (default `18`, `5` beats; `Short`: `10–14` def `12`,
+    `2–3` beats). New items: `6–9` balanced, `6–8` tight, `9–12` rich; in
+    `Short`: `5–8` balanced, `4–6` tight, `6–9` rich.
+  - `1–4` consecutive sentences/turn (`max 2` in `Short`). Native pace, banter,
+    irony or understatement, persuasion with something at stake, quoting
+    people, and mid-sentence self-correction. Nearly all new items are chunks,
+    used once or twice, with no more idioms than a real person would use.
 
 ### Turn-aligned beat structure (`A0–C2`)
 
 Sentence count is separate from turn count; let the learner finish a connected
-thought before the partner responds, while keeping each sentence breathable (`1`
-clause max at `A0–A1`, `1` main clause plus at most `1` short subordinate
-clause at `B1–C2`). Never write verbatim back-to-back loops (`s[i].text !==
-s[i - 1].text`).
+thought before the partner responds, while keeping each sentence inside the
+level's per-line cap. At `A2`, use one clause or two joined by a simple
+connector; at `B1–B2`, keep one main idea per sentence; at `C1–C2`, short
+reactions and dropped words may sit beside fuller lines within the cap. Never
+write verbatim back-to-back loops (`s[i].text !== s[i - 1].text`).
 
-Organize every dialogue into contiguous turn-aligned beats (`p1..p3` at `A0`,
-`A1`, and `Short`; `p1..p4` at `A2`; `p1..p5` at `B1–C2`; `<= 12` beats total)
-with matching `paragraphs: [{ id, gist }]` (`4–10` word concrete,
+Organize every dialogue into contiguous turn-aligned beats (`3` at `A0` and
+`A1`, `2–3` in `Short`, `3–4` at `A2`, `4–5` at `B1–B2`, `5` at `C1–C2`;
+`<= 12` beats total) with matching `paragraphs: [{ id, gist }]` (`4–10` word concrete,
 action-oriented learner-base-language summaries). Start each new beat ONLY at a
 clean speaker-turn boundary: never split one uninterrupted same-speaker turn
 across two paragraph IDs. Beats and gists power 3-pass Lag shadow (Shadow 1:
@@ -329,13 +346,11 @@ blog post, or essay), grounded strictly in recorded or supplied facts:
     present-tense routine or preference -> `p3` affirmative/negative contrast or
     immediate detail. Include NO `p4` trade-offs and NO rhetorical question.
 - **`A2–C2` (`3–5` natural beats `p1..p5`, or `2–3` beats in `Short` mode):**
-  - `A2`: simple connected sentences in present, common past, and near plans
-    with basic spoken links.
-  - `B1`: routines, short anecdotes, and practical reasons in everyday spoken
-    voice.
-  - `B2`: honest trade-offs, conditions, repairs, and idiomatic commentary.
-  - `C1–C2`: natural native voice note with understated humor or irony, quick
-    self-corrections, colloquial framing, and unforced pacing.
+  - `A2`: a voice note about a routine or a plan.
+  - `B1`: what happened and why it mattered.
+  - `B2`: a decision with its pros and cons.
+  - `C1`: an anecdote with tension and an aside.
+  - `C2`: a story that quotes people, with irony.
   - Vary opening and setting naturally to fit the actual topic without forcing
     generic café-table framing: `p1` direct casual opener setting the real scene
     -> `p2` concrete routine or background -> `p3` typical interaction, plan, or

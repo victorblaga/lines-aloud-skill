@@ -100,8 +100,8 @@ connection code, then approve. On a remote or headless machine use
 - `context:read` for selected-language level, vocabulary pace (`vocabPace`),
   title display preference (`lessonTitleLanguage`: `auto | base | target`), up
   to `150` recorded personal facts (shared account-wide across all target
-  languages), known `coreVocabulary` (`countingForm` entries from prior lessons),
-  recent trouble spots, islands (plus detailed per-island history and vocabulary
+  languages), `coreVocabulary` and `studiedVocabulary` (`form` entries with
+  `lessonCount`), recent trouble spots, islands (plus detailed per-island history and vocabulary
   via `context --island ID`), lesson practice and review status, and profile
   voice and grammar defaults.
 - `lessons:import` for adding complete private lessons (`0` app lesson credits).
@@ -135,24 +135,49 @@ source (legacy `"cups"` workspaces remain readable for compatibility). For a
 learner's first Studio sequence (no prior lessons yet), aim for a cohesive
 `5`-lesson opening pack unless the learner asks for one lesson. Every level defaults to
 `Standard` length, with an opt-in `Short` quick mode (~12 lines, `2–3` beats,
-max `2` sentences/turn) at `A1–C2`. `learner.vocabPace` (`"tight" | "balanced"
-| "rich"`) sets the new-target budget and contextual echo, defaulting to
-`"tight"` for distant, non-cognate, or tonal languages such as Mandarin,
-Japanese, Korean, and Arabic:
+max `2` sentences/turn) at `A1–C2`. Lessons above `A1` stay short enough to
+recall in one sitting; higher levels grow through turn length and richer
+conversational moves, not more lines. `learner.vocabPace` (`"tight" | "balanced"
+| "rich"`) sets only the new-item budget, defaulting to `"tight"` when the pair
+crosses language families or the target adds a tonal system or non-European
+script the base language does not share:
 
-| Level | Discourse tier | Standard (chunks · beats) | Short (`A1–C2` opt-in) | New targets (balanced / tight) | Per-chunk cap (words / Hanzi / Japanese chars; Korean in words) | Turn rhythm & style |
+| Level | Discourse tier | Standard (sentences · beats) | Short (`A1–C2` opt-in) | New items in Standard (balanced / tight / rich) | Per-line cap | Turn rhythm & style |
 | --- | --- | --- | --- | --- | --- | --- |
 | `A0` (`absolute_beginner`, `unknown`) | Core 100 Style Personal Micro-Dialogue | `8–10` (def `9`, `3` beats) | N/A | `2–3` (max `3` per lesson, personal words included; built from `studiedVocabulary`) | `<= 6` / `<= 8` / `<= 10` | partner speaks exactly `3` short lines from known words; learner answers `1–2` lines each; every new word `3×`, about `10–15` different words; first lesson = first meeting with starter words + at most `1` personal word |
-| `A1` | Anchored Short Exchange | `10–13` (def `12`, `3` beats) | `8–10` (def `10`, `2–3` beats) | `4–6` / `3–4` (personal words included; built from `studiedVocabulary`) | stage caps: early `<= 6–7` / `<= 9` / `<= 12`, rising to late `<= 8–10` / `<= 14` / `<= 19` | turns mostly alternate in 1 coherent scene; each new word `2×+`; stage grammar ramp (present → simple past → plans and comparisons), zero idioms |
-| `A2` | Guided Everyday Conversation | `16–20` (def `18`, `3–4` beats) | `10–14` (def `12`, `2–3` beats) | `6–8` / `4–6` | `<= 10` / `<= 15` / `<= 19` | `1–2` sents/turn in 1 scene; past/present/near plans, plain connectors; each new item `2×+`, `3–4` most useful `3×` (each `3×` tight) |
-| `B1` | Connected Everyday Conversation | `20–24` (def `22`, `4–5` beats) | `10–14` (def `12`, `2–3` beats) | `7–10` / `6–8` | `<= 11` / `<= 17` / `<= 21` | `1–3` sents/turn (`max 2` short); learner `60–70%` words; anecdotes, reasons, practical hiccup; `2–3×` (`3–4×` tight) |
-| `B2` | Natural Everyday Nuance | `22–26` (def `24`, `4–5` beats) | `10–14` (def `12`, `2–3` beats) | `9–12` / `7–9` | `<= 12` / `<= 20` / `<= 23` | `1–4` sents/turn (`max 2` short); learner `60–70%` words; hedging, polite pushback, repairs, trade-offs, hypotheticals; `2–3×` (`3×` tight) |
-| `C1` | Colloquial Precision & Sparring Partner | `24–28` (def `26`, `5` beats) | `10–14` (def `12`, `2–3` beats) | `9–12` / `7–9` | `<= 14` / `<= 23` / `<= 26` | `1–4` sents/turn (`max 2` short); lively sparring partner, diplomatic pushback, counterfactuals; `2×` echo |
-| `C2` | Colloquial Precision & Sparring Partner | `24–28` (def `26`, `5` beats) | `10–14` (def `12`, `2–3` beats) | `9–12` / `7–9` | `<= 15` / `<= 25` / `<= 28` | `1–4` sents/turn (`max 2` short); lively sparring partner, subtext, dry irony, register pivots, self-corrections; `1–2×` organic echo |
+| `A1` | Anchored Short Exchange | `10–13` (def `12`, `3` beats) | `8–10` (def `10`, `2–3` beats) | `4–6` / `3–4` / `4–6` (personal words included; built from `studiedVocabulary`) | stage caps: early `<= 6–7` / `<= 9` / `<= 12`, rising to late `<= 8–10` / `<= 14` / `<= 19` | turns mostly alternate in 1 coherent scene; each new word `2×+`; stage grammar ramp (present → simple past → plans and comparisons), zero idioms |
+| `A2` | Guided Everyday Conversation | `12–16` (def `14`, `3–4` beats) | `10–13` (def `12`, `2–3` beats; new `4–6` / `3–4` / `5–7`) | `5–7` / `4–6` / `6–8` | typology caps below | `1–2` sents/turn in 1 scene; what happened, simple plans, reasons or preferences; each new item `2×+` |
+| `B1` | Connected Everyday Conversation | `14–18` (def `16`, `4–5` beats) | `10–13` (def `12`, `2–3` beats; new `5–7` / `4–5` / `6–8`) | `6–9` / `5–7` / `8–11` | typology caps below | `1–3` sents/turn (`max 2` short); a practical hiccup, short past experience, brief opinion with a reason; each new item `2×+` |
+| `B2` | Natural Everyday Nuance | `16–20` (def `18`, `4–5` beats) | `10–14` (def `12`, `2–3` beats; new `5–8` / `4–6` / `6–9`) | `7–10` / `6–8` / `9–12` | typology caps below | `1–4` sents/turn (`max 2` short); positions, hedging, negotiation, misunderstandings, trade-offs; new expression chunks `2×`, a single word may appear `1×` |
+| `C1` | Colloquial Precision & Sparring Partner | `16–20` (def `18`, `5` beats) | `10–14` (def `12`, `2–3` beats; new `5–8` / `4–6` / `6–9`) | `7–10` / `6–8` / `9–12` | typology caps below | `1–4` sents/turn (`max 2` short); socially delicate moves, softening, anecdote timing; new items `1–2×` |
+| `C2` | Colloquial Precision & Sparring Partner | `16–20` (def `18`, `5` beats) | `10–14` (def `12`, `2–3` beats; new `5–8` / `4–6` / `6–9`) | `6–9` / `6–8` / `9–12` | typology caps below | `1–4` sents/turn (`max 2` short); banter, irony, persuasion, quoting people, self-corrections; new items `1–2×` |
+
+`A2–C2` per-line caps by typology (`A2/B1/B2/C1/C2`; aim for most lines around
+three quarters of the cap and rewrite any line more than `30%` over):
+
+- Romance and Germanic (English, German, Spanish, Italian, Portuguese, Romanian,
+  Dutch, Scandinavian languages): `10/11/12/14/15` words.
+- Slavic and Greek (Croatian, Russian, Czech, Polish, Ukrainian, other Slavic
+  and Baltic languages, Greek, Albanian): `9/10/11/12/13` words.
+- Agglutinative and clitic-fused (Turkish, Finnish, Hungarian, Korean, Arabic,
+  Estonian, Basque, Hebrew, Swahili): `8/9/10/11/12` space-separated tokens.
+- Analytic (French, Hindi, Tagalog, Vietnamese, Indonesian/Malay, Persian,
+  Urdu): `11/12/13/15/16` space-separated tokens.
+- Unspaced (Thai, Lao, Burmese): `11/12/13/15/16` word segments.
+- Hanzi (Mandarin, Cantonese): `15/17/20/23/25` Hanzi.
+- Kana and kanji (Japanese): `20/22/24/26/28` characters.
+
+At `A2–C2`, reuse at least `3` (`A2`), `4` (`B1`) or `5` (`B2–C2`) items from
+the learner context where they fit, taking friction items first, then
+target-island items, then still-shaky known items; skip poor fits. In a pack of
+`4` or more at `A1–C2`, the last lesson is a consolidation scene (at most `2`
+new items) unless the learner chooses otherwise. At every level, follow the
+recorded variety and keep one form of address per speaker all lesson; at
+`A2–C2`, follow the language's per-level milestones and spoken markers.
 
 See [authoring rules](skills/generate-lesson/references/authoring.md) for
-level-aware monologues, `P5` island recombination, `P7` friction salting, and
-reading/vocabulary annotation rules.
+level-aware monologues, reuse-pool details, and reading/vocabulary annotation
+rules.
 
 ## Try it
 
