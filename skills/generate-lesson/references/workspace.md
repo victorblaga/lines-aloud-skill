@@ -126,8 +126,8 @@ be non-empty).
 explicitly chosen or preserved from a 1-speaker `keep` source). Legacy `"cups"`
 workspaces remain readable for compatibility, while new lessons always use
 `"conversation"` or `"monologue"` with only the documented draft fields above.
-Consecutive same-speaker turns in `"conversation"` follow the level's discourse rhythm: `2–4` chained learner
-sentences after each ultra-short partner micro-nudge at `A0`, `1–2` short
+Consecutive same-speaker turns in `"conversation"` follow the level's discourse rhythm:
+`1–2` learner sentences after each of the partner's `3` short lines at `A0`, `1–2` short
 sentences/turn at `A1–A2`, `1–3` at `B1`, and `1–4` at `B2–C2` (`max 2` short
 sentences/turn in `Short` quick mode at `A1–C2`).
 

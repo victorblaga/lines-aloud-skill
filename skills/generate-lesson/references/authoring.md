@@ -29,8 +29,14 @@ level:
   rather than rarer or more literary vocabulary.
 
 Keep practice chunks breathable within the target level's per-chunk cap (`<= 6`
-words / `<= 9` Mandarin Hanzi / `<= 10` Japanese/Korean CJK chars at `A0`,
-scaling up to `<= 15` words / `<= 22` Hanzi / `<= 26` Ja/Ko CJK chars at `C2`).
+words / `<= 8` Mandarin Hanzi / `<= 10` Japanese chars at `A0`, scaling up to
+`<= 15` words / `<= 25` Hanzi / `<= 28` Japanese chars at `C2`). Korean is
+capped in words like other spaced languages.
+
+At `A0–A1`, keep one speech level and one form of address per speaker through
+the lesson, matching the learner's known lines (never switch between informal
+and formal "you"). Japanese defaults to polite です/ます forms and Korean to
+해요체 unless the learner asked for another register.
 Short natural questions and reactions can be shorter. Split long explanations
 at natural sentence boundaries. Prefer ordinary spoken words, finite spoken
 clauses, and everyday conversational phrasing over literary participles,
@@ -81,7 +87,8 @@ When `context --island ID` is available during interview and drafting:
   languages) and invite confirmation or a pivot.
 - **First Studio interview target:** when planning a learner's initial pack (no
   prior lessons yet), aim for a `5`-lesson opening sequence when building an
-  initial pack, including deliberate spiral review episodes at `A0`, unless the
+  initial pack (at `A0`, Lesson 1 for a learner at zero is a first meeting; see
+  the `A0` ladder entry), unless the
   learner explicitly asks for a single lesson.
 - **Level-scoped interview depth:** at `A0–A1`, keep interview questions focused
   on concrete personal anchors (setting, who is there, one everyday action, or
@@ -104,13 +111,13 @@ When `context --island ID` is available during interview and drafting:
   2. CEFR level control, `vocabPace`, per-chunk breathability, `1:1` translation
      alignment, island progression, and requested register.
   3. **`P5` island recombination:** skip `P5` completely at `A0` so the
-     Prompted Personal Snowball stays pure (`0` items). From `A1` upward, when
+     lesson stays within its 3-new-word budget (`0` items). From `A1` upward, when
      `islandExtension.recombinationPool` is present, weave familiar items
      naturally into fresh sentence slots and shifted grammatical frames (never
      verbatim line copies or forced reuse): `2–3` items at `A1`, `3–4` at `A2`,
      `4–6` at `B1`, and `5–8` at `B2–C2` (scaling down in `Short` mode).
   4. **`P7` light friction salting:** skip `P7` completely at `A0` so the
-     Snowball stays pure (`0` weaves). When `recentFriction` items are present at
+     lesson stays within its 3-new-word budget (`0` weaves). When `recentFriction` items are present at
      higher levels, salt at most `<= 1` weave at `A1–A2` and `<= 1–2` weaves at
      `B1–C2`, always at most roughly `1` weave per `6` sentences. **Mandatory
      skip-if-forced rule:** zero weaves always beats one unnatural sentence.
@@ -126,6 +133,13 @@ recommend one option and ask one question at a time. For example, Arabic needs
 a spoken variety and a consistent named learner-friendly convention; `ar` and
 unvowelled script do not establish either. Reuse recorded choices on later
 lessons. A display preference does not change the authored convention.
+
+Write the target variety consistently: `pt` is European Portuguese and `pt-BR`
+Brazilian Portuguese (never mix vocabulary, spelling or forms of address);
+Arabic stays in the recorded variety with no dialect/Modern Standard mixing;
+`cmn-TW` uses Traditional characters and Taiwan vocabulary; Cantonese (`yue`) is
+colloquial Hong Kong Cantonese in Traditional characters (嘅, 咗, 唔, 係), never
+Standard Written Chinese; `fr-CA` uses Québec everyday vocabulary.
 
 Create readings with the rest of the lesson using your own language capability.
 Every sentence, lookup word, expression and displayed constituent needs a
@@ -162,46 +176,83 @@ two speakers (`Standard` is the default at every level; `Short` is an opt-in
 `A1–C2`, not needed at `A0`). Legacy `"cups"` workspaces stay readable for
 compatibility, while new lessons always use `"conversation"` or `"monologue"`.
 
-- **`A0` (`absolute_beginner`, `unknown`), 80/20 Prompted Personal Snowball:**
-  - `8–12` chunks (default `10`), `2–3` turn-aligned beats (`p1..p3`), `<= 6`
-    words / `<= 9` Mandarin Hanzi (`+2–3` allowance for multi-character proper
-    names) / `<= 10` Japanese/Korean CJK chars per chunk.
-  - **Asymmetric 80/20 turns:** the partner (`prompt`) gives ONLY `2–3`
-    ultra-short verbless micro-nudges (`1` sentence max, avoiding 2nd-person verb
-    conjugations); the learner (`response`) delivers `2–4` chained first-person
-    sentences after each nudge (`70–80%` of all lines).
-  - **Hard lexical ceiling & spiral repetition:** cap genuinely new core tokens
-    at `2–4` per early `A0` lesson (`2–3` tight / `3–4` balanced, `<= 16–20`
-    unique non-proper content words total; cap unfamiliar transliterated names at
-    `2–3` in non-Latin scripts). Target **`5–7×` exposures** per target word or
-    chunk across sentences in the lesson via tail-to-head lexical chaining
-    (`50–70%` overlap between adjacent sentences), recycle known
-    `coreVocabulary` (`countingForm` entries from prior lessons in
-    `/api/agent/context`), and plan deliberate spiral review episodes across
-    multi-lesson `A0` sequences. Include `1` affirmative/negative contrast pair;
-    present tense only; `1` clause max; complete reusable replies (never bare
-    *"Yes."* or *"No."*); zero idioms, slang, fillers, `P5`, or `P7`.
-- **`A1`, Anchored Short Exchange:**
-  - `12–16` chunks (default `14`, `3` beats `p1..p3`; `Short`: `10–12` def `12`,
-    `2–3` beats), `<= 8` words / `<= 10` Hanzi / `<= 13` Ja/Ko CJK chars, `5–6`
-    new targets balanced (`3–4` tight).
-  - `1–2` short sentences/turn (`max 2` in `Short`) inside **1 single coherent
-    scene** (no mid-lesson topic switches); `4×` recycling (`4–5×` tight);
-    complete reusable replies; present tense + immediate plans; `1` clause max;
-    zero idioms, slang, or fillers.
+- **`A0` (`absolute_beginner`, `unknown`), Core 100 Style Personal Micro-Dialogue:**
+  Personalized `A0` lessons follow the app's Core 100 Words teaching lessons:
+  tiny, warm, highly repetitive, and about the learner's own life.
+  - `8–10` chunks (default `9`), `3` turn-aligned beats (`p1..p3`), `<= 6`
+    words / `<= 8` Mandarin Hanzi / `<= 10` Japanese/Korean CJK chars per chunk,
+    typically `3–5` words or `4–6` Hanzi.
+  - **Turns:** the partner (`prompt`) speaks exactly `3` short lines, each a
+    question or reaction built from words the learner knows; the learner
+    (`response`) answers each with `1–2` short first-person lines (`3` at most).
+  - **Known words:** build every line from `studiedVocabulary` in
+    `/api/agent/context` (words from lessons with a listen or practice), plus
+    words from lessons drafted earlier in the same pack. `coreVocabulary` also
+    lists lessons the learner has not opened, so it is not a known-word list at
+    `A0`.
+  - **New-word budget:** at most `3` new words per lesson (aim for `2–3`). A new
+    word is anything outside the known words, personal words included (a town,
+    a pet, a job, a hobby). Personal words are welcome and make the lesson the
+    learner's own, but each spends one of the `3` slots. Use every new word at
+    least `3×` in different lines. Say a personal fact with the simplest
+    everyday words ("I work at home on a computer", not a job title) and use at
+    most `1` long place or person name, only when the lesson is about it.
+  - Keep the whole lesson to about `10–15` different words, reusing the same
+    few words line after line; never repeat a line word for word. Present tense
+    only, `1` clause max, `1` affirmative/negative contrast, complete short
+    replies (never a bare *"Yes."* or *"No."*); zero idioms, slang, fillers,
+    `P5`, or `P7`.
+  - **Very first lesson** (`studiedVocabulary` empty and no earlier lesson in
+    the pack): make it a first meeting like Core 100 lesson `1` (hello, the
+    learner's name, how are you, a yes/no or *not* contrast, thank you) using
+    only `5–7` starter words plus at most `1` personal word from the topic (for
+    example *cat* in "I have a cat"); about `8–10` different words in total,
+    each used `3×`, lines of `2–4` words. Leave the rest of the topic for later
+    lessons.
+  - **Early lessons** (the learner has met roughly fewer than `3` lessons): at
+    most `1` of the `3` new words is personal; add further personal details one
+    lesson at a time.
+  - **Planning a pack:** one here-and-now, present-tense scene per lesson with
+    `1–2` personal facts; turn past events and technical or abstract topics into
+    simple present statements; order lessons so each reuses the earlier lessons'
+    words.
+- **`A1`, Anchored Short Exchange:** mirrors the app's A1 starter curriculum.
+  - `10–13` chunks (default `12`, `3` beats `p1..p3`; `Short`: `8–10` def `10`,
+    `2–3` beats), inside **1 single coherent scene** (no mid-lesson topic
+    switches); turns mostly alternate (partner `1` line, learner `1`, sometimes
+    `2`); complete reusable replies; zero idioms, slang, or fillers.
+  - **Known words:** build most lines from `studiedVocabulary`; anything else is
+    a new word, personal words included. Introduce `4–6` new words or
+    expressions (`3–4` in `Short` or tight), each used at least twice and at
+    least `2` of them `3×`.
+  - **Stage** (sum the sentence counts of studied lessons, i.e. those with a
+    listen or practice): under about `570` sentences is early, under about
+    `900` mid, beyond that late.
+    - Early: present tense, *want to* / *can* + verb, immediate plans; `1`
+      clause per sentence.
+    - Mid: adds the simple past for today or yesterday; at most `1` sentence
+      joining `2` short clauses with *and*, *but* or *because*.
+    - Late: adds near-future plans and simple comparisons; a few such joined
+      sentences.
+    - Line cap by stage (early / mid / late): Romance and Germanic `7/8/9`
+      words, French, Hindi and Tagalog `7/9/10`, Slavic and Greek `6/7/8`,
+      Korean, Turkish, Finnish, Hungarian and Arabic `5/6/7` words, Mandarin
+      `9/11/14` Hanzi, Japanese `12/15/19` chars.
 - **`A2`, Guided Everyday Conversation:**
   - `16–20` chunks (default `18`, `3–4` beats `p1..p4`; `Short`: `10–14` def
-    `12`, `2–3` beats), `<= 10` words / `<= 13` Hanzi / `<= 16` Ja/Ko CJK chars,
+    `12`, `2–3` beats), `<= 10` words / `<= 15` Hanzi / `<= 19` Japanese chars,
     `6–8` new targets balanced (`4–6` tight).
   - `1–2` short sentences/turn (`max 2` in `Short`) inside a single scene;
     past, present, and near plans; basic spoken connectors (*because*, *when*,
-    *but*, *usually*); no rare idioms or heavy slang; `3–4×` echo (`4×` tight).
+    *but*, *usually*); no rare idioms or heavy slang; use each new item at least
+    twice and the `3–4` most useful `3×` (each `3×` when tight). Build on
+    `studiedVocabulary` where it exists.
 - **`B1`, Connected Everyday Conversation:**
   - `20–24` chunks (default `22`, `4–5` beats `p1..p5`; `Short`: `10–14` def
-    `12`, `2–3` beats, `max 2` short sents/turn), `<= 11` words / `<= 15` Hanzi
-    / `<= 18` Ja/Ko CJK chars, `8–11` new targets balanced (`6–8` tight).
+    `12`, `2–3` beats, `max 2` short sents/turn), `<= 11` words / `<= 17` Hanzi
+    / `<= 21` Japanese chars, `7–10` new targets balanced (`6–8` tight).
   - `1–3` consecutive sentences/turn (`max 2` short in `Short`), learner carries
-    `65–75%` of words; everyday narration, past anecdotes, reasons, practical
+    `60–70%` of words; everyday narration, past anecdotes, reasons, practical
     requests, and a practical hiccup; `2–3×` echo (`3–4×` tight).
   - Beats `p1..p5`: `p1` natural opener into the immediate scene -> `p2`
     concrete background update -> `p3` practical back-and-forth with a hiccup
@@ -209,10 +260,10 @@ compatibility, while new lessons always use `"conversation"` or `"monologue"`.
     next steps or natural closing.
 - **`B2`, Natural Everyday Nuance:**
   - `22–26` chunks (default `24`, `4–5` beats `p1..p5`; `Short`: `10–14` def
-    `12`, `2–3` beats, `max 2` short sents/turn), `<= 12` words / `<= 17` Hanzi
-    / `<= 21` Ja/Ko CJK chars, `9–12` new targets balanced (`7–9` tight).
+    `12`, `2–3` beats, `max 2` short sents/turn), `<= 12` words / `<= 20` Hanzi
+    / `<= 23` Japanese chars, `9–12` new targets balanced (`7–9` tight).
   - `1–4` consecutive sentences/turn (`max 2` short in `Short`), learner carries
-    `65–75%` of words; hedging (*actually*, *honestly*, *it depends*), polite
+    `60–70%` of words; hedging (*actually*, *honestly*, *it depends*), polite
     pushback, real-time repairs, weighing trade-offs, and hypotheticals in
     relaxed speech; `2–3×` echo (`3×` tight).
   - Beats `p1..p5`: `p1` natural opener into context -> `p2` concrete framing ->
@@ -222,8 +273,8 @@ compatibility, while new lessons always use `"conversation"` or `"monologue"`.
   - `24–28` chunks (default `26`, `5` beats `p1..p5`; `Short`: `10–14` def `12`,
     `2–3` beats, `max 2` short sents/turn), `9–12` new targets balanced (`7–9`
     tight), `1–4` consecutive sentences/turn (`max 2` short in `Short`).
-  - Per-chunk cap: `C1` `<= 14` words / `<= 21` Hanzi / `<= 24` Ja/Ko CJK
-    chars; `C2` `<= 15` words / `<= 22` Hanzi / `<= 26` Ja/Ko CJK chars.
+  - Per-chunk cap: `C1` `<= 14` words / `<= 23` Hanzi / `<= 26` Japanese
+    chars; `C2` `<= 15` words / `<= 25` Hanzi / `<= 28` Japanese chars.
   - **Lively, opinionated sparring partner:** the partner questions assumptions,
     teases lightly, or plays devil's advocate (never passive Q&A).
   - **`C1`:** diplomatic pushback, counterfactuals, colloquial collocations,
@@ -266,16 +317,14 @@ friend or acquaintance (like a voice note or casual chat, never a written memoir
 blog post, or essay), grounded strictly in recorded or supplied facts:
 
 - **`A0–A1` (Snowball Monologue, `2–3` beats `p1..p3`):**
-  - `A0`: `8–12` chunks (default `10`), `<= 6` words / `<= 9` Hanzi (`+2–3`
-    proper names) / `<= 10` Ja/Ko CJK chars, max `2–4` genuinely new core tokens
-    in early `A0` (`<= 16–20` unique non-proper content words total); present
-    tense only, `1` clause max, tail-to-head lexical chaining (`50–70%` overlap,
-    `5–7×` exposures per target word/chunk), `coreVocabulary` recycling and
-    deliberate spiral review episodes, plus `1` affirmative/negative contrast
-    pair; zero idioms.
-  - `A1`: `12–16` chunks (default `14`; `Short` `10–12` def `12`), `<= 8` words /
-    `<= 10` Hanzi / `<= 13` Ja/Ko CJK chars; present + immediate plans, `4×`
-    recycling (`4–5×` tight), `1` clause max, zero idioms.
+  - `A0`: `8–10` chunks (default `9`), `<= 6` words / `<= 8` Hanzi / `<= 10`
+    Japanese chars; the same known-word and `3`-new-word budget as the `A0`
+    conversation entry above (personal words count, each new word `3×`, about
+    `10–15` different words, first-lesson and early-lesson rules); present tense
+    only, `1` clause max, `1` affirmative/negative contrast pair; zero idioms.
+  - `A1`: `10–13` chunks (default `12`; `Short` `8–10` def `10`); the same
+    known-word budget, stage grammar and stage line caps as the `A1`
+    conversation entry above; zero idioms.
   - Structure across `p1..p3`: `p1` simple personal anchor -> `p2` chained
     present-tense routine or preference -> `p3` affirmative/negative contrast or
     immediate detail. Include NO `p4` trade-offs and NO rhetorical question.
