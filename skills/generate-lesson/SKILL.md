@@ -97,7 +97,9 @@ of asking vague meta questions. At `A0–A1`, keep interview questions focused o
 concrete personal anchors (setting, interlocutor, immediate actions or one
 yes/no preference); at `A0`, build lines from `studiedVocabulary` with at most
 `3` new words per lesson, personal words included, and make a zero-knowledge
-learner's first lesson a first meeting with starter words; at `A2–C2`, take depth-first turns on that single scene
+learner's first lesson a first meeting with starter words; at `A1`, build most
+lines from `studiedVocabulary` with `4–6` new words and the stage grammar ramp
+in the authoring rules; at `A2–C2`, take depth-first turns on that single scene
 (interlocutor and setting, snag or wrinkle, reaction and resolution). Whenever
 the learner shares a real-life moment, snag, or exact phrase they got stuck
 saying in their topic or replies, preserve their reported wording verbatim in
@@ -145,8 +147,8 @@ and prepared v2 bundle schema. Write `draft.json` with stable practice IDs:
 - Follow strict precedence: everyday spoken register and real facts > CEFR
   level control, `vocabPace`, breathability, `1:1` translation alignment, and
   register > the `A0` known-word budget (`studiedVocabulary`, at most `3` new
-  words per lesson including personal ones, each `3×`), `coreVocabulary`
-  recycling at `A1+`, and `P5` natural recombination from
+  words per lesson including personal ones, each `3×`) and the `A1` known-word
+  budget (`4–6` new words, each `2×+`), `coreVocabulary` recycling at `A2+`, and `P5` natural recombination from
   `islandExtension.recombinationPool` (skip `P5` at `A0`; `2–3` at `A1`, `3–4`
   at `A2`, `4–6` at `B1`, `5–8` at `B2–C2`) > `P7` light friction salting from
   `recentFriction` (skip at `A0`; `<= 1` at `A1–A2`, `<= 1–2` at `B1–C2`, max 1
@@ -167,15 +169,15 @@ Every level defaults to `Standard`. `Short` is an opt-in quick mode (~12 lines,
 `2–3` beats, max `2` sentences/turn) available at `A1–C2` and not needed at
 `A0`. All new dialogues use `method: "conversation"`.
 
-| Level | Discourse tier | Standard (chunks · beats) | Short (opt-in `A1–C2`) | New targets (balanced / tight) | Per-chunk cap (words / Hanzi / Ja-Ko CJK) | Turn structure & recycling |
+| Level | Discourse tier | Standard (chunks · beats) | Short (opt-in `A1–C2`) | New targets (balanced / tight) | Per-chunk cap (words / Hanzi / Japanese chars; Korean in words) | Turn structure & recycling |
 | --- | --- | --- | --- | --- | --- | --- |
 | `A0` (`absolute_beginner`, `unknown`) | Core 100 Style Personal Micro-Dialogue | `8–10` (def `9`, `3` beats) | N/A | `2–3` (max `3` per lesson, personal words included; built from `studiedVocabulary`) | `<= 6` / `<= 8` / `<= 10` | partner speaks exactly `3` short lines from known words; learner answers `1–2` lines each; every new word `3×`, about `10–15` different words; first lesson = first meeting with starter words + at most `1` personal word |
-| `A1` | Anchored Short Exchange | `12–16` (def `14`, `3` beats) | `10–12` (def `12`, `2–3` beats) | `5–6` / `3–4` | `<= 8` / `<= 10` / `<= 13` | `1–2` short sents/turn (`max 2` in Short); single coherent scene; `4×` (`4–5×` tight) |
-| `A2` | Guided Everyday Conversation | `16–20` (def `18`, `3–4` beats) | `10–14` (def `12`, `2–3` beats) | `6–8` / `4–6` | `<= 10` / `<= 13` / `<= 16` | `1–2` sents/turn (`max 2` in Short); single scene; `3–4×` (`4×` tight) |
-| `B1` | Connected Everyday Conversation | `20–24` (def `22`, `4–5` beats) | `10–14` (def `12`, `2–3` beats) | `8–11` / `6–8` | `<= 11` / `<= 15` / `<= 18` | `1–3` sents/turn (`max 2` short); learner `65–75%` of words; `2–3×` (`3–4×` tight) |
-| `B2` | Natural Everyday Nuance | `22–26` (def `24`, `4–5` beats) | `10–14` (def `12`, `2–3` beats) | `9–12` / `7–9` | `<= 12` / `<= 17` / `<= 21` | `1–4` sents/turn (`max 2` short); learner `65–75%` of words; `2–3×` (`3×` tight) |
-| `C1` | Colloquial Precision & Sparring Partner | `24–28` (def `26`, `5` beats) | `10–14` (def `12`, `2–3` beats) | `9–12` / `7–9` | `<= 14` / `<= 21` / `<= 24` | `1–4` sents/turn (`max 2` short); lively opinionated sparring partner; `2×` echo |
-| `C2` | Colloquial Precision & Sparring Partner | `24–28` (def `26`, `5` beats) | `10–14` (def `12`, `2–3` beats) | `9–12` / `7–9` | `<= 15` / `<= 22` / `<= 26` | `1–4` sents/turn (`max 2` short); lively opinionated sparring partner; `1–2×` organic echo |
+| `A1` | Anchored Short Exchange | `10–13` (def `12`, `3` beats) | `8–10` (def `10`, `2–3` beats) | `4–6` / `3–4` (personal words included; built from `studiedVocabulary`) | stage caps: early `<= 6–7` / `<= 9` / `<= 12`, rising to late `<= 8–10` / `<= 14` / `<= 19` | turns mostly alternate; single coherent scene; each new word `2×+`; stage grammar ramp (present → simple past → plans and comparisons) |
+| `A2` | Guided Everyday Conversation | `16–20` (def `18`, `3–4` beats) | `10–14` (def `12`, `2–3` beats) | `6–8` / `4–6` | `<= 10` / `<= 15` / `<= 19` | `1–2` sents/turn (`max 2` in Short); single scene; each new item `2×+`, `3–4` most useful `3×` (each `3×` tight) |
+| `B1` | Connected Everyday Conversation | `20–24` (def `22`, `4–5` beats) | `10–14` (def `12`, `2–3` beats) | `7–10` / `6–8` | `<= 11` / `<= 17` / `<= 21` | `1–3` sents/turn (`max 2` short); learner `60–70%` of words; `2–3×` (`3–4×` tight) |
+| `B2` | Natural Everyday Nuance | `22–26` (def `24`, `4–5` beats) | `10–14` (def `12`, `2–3` beats) | `9–12` / `7–9` | `<= 12` / `<= 20` / `<= 23` | `1–4` sents/turn (`max 2` short); learner `60–70%` of words; `2–3×` (`3×` tight) |
+| `C1` | Colloquial Precision & Sparring Partner | `24–28` (def `26`, `5` beats) | `10–14` (def `12`, `2–3` beats) | `9–12` / `7–9` | `<= 14` / `<= 23` / `<= 26` | `1–4` sents/turn (`max 2` short); lively opinionated sparring partner; `2×` echo |
+| `C2` | Colloquial Precision & Sparring Partner | `24–28` (def `26`, `5` beats) | `10–14` (def `12`, `2–3` beats) | `9–12` / `7–9` | `<= 15` / `<= 25` / `<= 28` | `1–4` sents/turn (`max 2` short); lively opinionated sparring partner; `1–2×` organic echo |
 
 Present the draft for content review before spending money on its recording.
 Honor review already given for an existing draft: resume from its approved text
