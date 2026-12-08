@@ -17,16 +17,18 @@ so pass a new output path (or remove an existing file first). Key
 - `learner` (`{ name, gender, grammarGender?, vocabPace?, lessonTitleLanguage? }`),
   `partner` (`{ name? }`), `voiceDefaults` (`{ learner, partner, source }`),
   where `vocabPace` is `"tight" | "balanced" | "rich"` (defaults to `"tight"`
-  for distant, non-cognate, or tonal languages such as Mandarin, Japanese,
-  Korean, and Arabic, and `"balanced"` otherwise) and `lessonTitleLanguage` is
-  `"auto" | "base" | "target"`
+  when the pair crosses language families or the target adds a tonal system or
+  non-European script the base language does not share, and `"balanced"`
+  otherwise) and `lessonTitleLanguage` is `"auto" | "base" | "target"`
 - `level`, `calibration` (when building a learner's first opening pack with no
   prior lessons yet, plan a `5`-lesson sequence unless asked for one lesson)
 - `personalFacts`: up to `150` durable facts shared account-wide across all
   target languages, kept oldest-first (`<= 1000` chars each; inspect
   `limits.personalFacts`)
-- `coreVocabulary`: known vocabulary `countingForm` entries from prior lessons
-  exposed by `/api/agent/context` for deliberate spiral recycling across lessons
+- `coreVocabulary`: up to `80` vocabulary items (`{ form, surface, lemma?,
+  meaning?, lessonCount }`) from prior in-library lessons, whether opened or not
+- `studiedVocabulary`: up to `150` items in the same shape, limited to lessons
+  with a listen or practice; the known-word list at `A0–A1`
 - `recentFriction`: up to `3` active decayed trouble spots (`score >= 1.5`,
   14-day half-life, 30-day expiry) with `{ key, label, kind, meaning?, score,
   lastHardAt, lastSeenAt }`
