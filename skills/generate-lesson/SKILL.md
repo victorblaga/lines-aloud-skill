@@ -53,10 +53,10 @@ the destination account briefly when starting a connected lesson. Do not
 require the learner to repeat their app address or profile when the saved
 connection provides them.
 
-External CLI authoring and prepared-lesson imports spend **0 Lines Aloud lesson
-credits**, so take generous multi-turn interview/revision depth, inspect
+External CLI authoring and prepared-lesson imports spend 0 Lines Aloud lesson
+credits, so take generous multi-turn interview/revision depth, inspect
 `--island ID` context whenever extending an island, and run full recombination
-and self-review passes before locking the draft.
+before locking the draft.
 
 The workflow can start without an account, cloud database or app connection.
 Use `init` for new work; resume an existing workspace rather than replacing it.
