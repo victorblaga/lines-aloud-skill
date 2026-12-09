@@ -59,7 +59,7 @@ ln -sfn "$SKILL_SRC" "$HOME/.claude/skills/generate-lesson"
 
 ## 2. Install the standalone `lines-aloud-lesson` CLI
 
-1. Verify Node **24 or newer** (`node -v`). If `node` is missing or older than
+1. Verify Node 24 or newer (`node -v`). If `node` is missing or older than
    v24, stop and give the user the exact Node 24+ install command for their OS.
 2. Check whether `lines-aloud-lesson help` already works on `PATH`. If missing
    or updating, download and unpack the standalone CLI from
@@ -130,7 +130,7 @@ Default app URL is `https://linesaloud.com` unless the user specifies another
      clear it first (`lines-aloud-lesson auth logout --app https://linesaloud.com`,
      or `auth clear --app https://linesaloud.com` if already revoked on the
      server) because `auth login` refuses to overwrite an existing saved entry.
-2. Otherwise run `auth login` **in the background**: do not wait synchronously
+2. Otherwise run `auth login` in the background: do not wait synchronously
    for it to exit first, because `auth login` keeps an in-memory PKCE
    `codeVerifier` and blocks polling for up to 10 minutes while waiting for
    browser approval (killing or timing out the command discards the pending
@@ -164,9 +164,9 @@ interview the learner or adapt source material, generate vocabulary/audio, align
 timing, pack the lesson ZIP, and import it privately into Lines Aloud. Never
 store API keys or connection tokens inside lesson workspaces or shell arguments.
 
-**No local text LLM API calls:** Always author lesson scripts, translations,
+**No local text LLM API calls:** Author lesson scripts, translations,
 contextual lexicons, and recall hints directly in your own agent subscription
-session. Never call `GEMINI_API_KEY`, `GOOGLE_API_KEY`, or Vertex AI text
+session. Do not call `GEMINI_API_KEY`, `GOOGLE_API_KEY`, or Vertex AI text
 generation endpoints for authoring, backfills, or vocabulary. Reserve cloud TTS
 (`gemini-3.8-flash-tts` or another configured speech provider) strictly for
 explicitly approved audio rendering with an explicit budget.
